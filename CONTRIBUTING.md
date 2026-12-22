@@ -8,7 +8,11 @@
 
 ## Выпуск
 
-Публикуется только `packages/react`. Корень проекта, Playground и Storybook остаются приватными. Для первого выпуска уже задана версия `0.1.0`. Пакет с именем `playsteps` будет публичным. Метаданные откроют адрес репозитория `fullstakilla/playsteps`. Проверьте, что этот адрес можно раскрывать, а содержимое архива можно распространять под лицензией MIT.
+В npm публикуется только `packages/react` под именем `playsteps`. Корень проекта, Playground и Storybook остаются приватными.
+
+### Подготовка версии
+
+Проверьте изменения в `.changeset` и выполните `pnpm version-packages` из корня проекта. Сверьте версию в `packages/react/package.json` и запись в `packages/react/CHANGELOG.md` с запланированным выпуском.
 
 ### Проверка без публикации
 
@@ -22,33 +26,14 @@ pnpm release:check
 
 Команда запускает проверки и собирает Storybook. Затем она упаковывает проверенную сборку, сверяет список файлов и запускает `npm publish --dry-run`. В конце выводятся путь к архиву и его контрольная сумма. При изменении исходников, версии или метаданных запустите проверку снова.
 
-Для проверки в отдельном приложении с React и React DOM скопируйте туда архив и выполните `npm install ./playsteps-0.1.0.tgz`. Проверьте пример из [README пакета](packages/react/README.md).
+В отдельном приложении с React и React DOM установите созданный архив через `npm install` и проверьте примеры из [README пакета](packages/react/README.md).
 
-### Первый выпуск с компьютера разработчика
+### Публикация через GitHub Actions
 
-Используйте [аккаунт npm с двухфакторной аутентификацией](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/). Войдите в npm и проверьте владельца будущего пакета и доступность имени.
+1. Включите проверенные изменения в `main`. Убедитесь, что версия ещё не опубликована.
+2. Откройте [Publish a reviewed version](https://github.com/fullstakilla/playsteps/actions/workflows/release.yml), выберите **Run workflow**, ветку `main` и точную версию без префикса `v`. Запуск публикует пакет после успешных проверок.
+3. Проверьте результат задания `publish`. Сравните контрольную сумму из шага `node scripts/release-pack.mjs` с полем `dist.integrity` из `npm view playsteps@latest version dist.integrity --registry=https://registry.npmjs.org/`. Обработка новой версии в реестре может занять несколько минут.
 
-```sh
-npm login --registry=https://registry.npmjs.org/
-npm whoami --registry=https://registry.npmjs.org/
-npm view playsteps version --registry=https://registry.npmjs.org/
-```
-
-Ответ `E404` означает, что пакет не найден. Имя остаётся незарезервированным. Если пакет уже существует, проверьте владельца и опубликованные версии. При сетевой ошибке повторите проверку.
-
-Следующая команда **публикует пакет для всех**. Выполните её из корня проекта только после проверки архива и решения о выпуске. Опубликованную пару имени и версии повторно использовать нельзя.
-
-```sh
-npm publish ./packages/react/playsteps-0.1.0.tgz --access public --registry=https://registry.npmjs.org/
-```
-
-Проверьте `npm view playsteps@0.1.0 dist.integrity --registry=https://registry.npmjs.org/`. Сравните результат с контрольной суммой из `pnpm release:check`.
-
-### Последующие выпуски через GitHub Actions
-
-1. Разместите содержимое корня проекта в ветке `main` репозитория [fullstakilla/playsteps](https://github.com/fullstakilla/playsteps). Файл `.github/workflows/release.yml` должен находиться от корня репозитория по этому пути. Проверьте, что GitHub Actions разрешены.
-2. В GitHub настройте окружение `npm` с защитой выпуска. Для каждой новой версии проверьте Changesets, выполните `pnpm version-packages`, проверьте изменения и включите их в `main`.
-3. Когда готов первый выпуск из CI, настройте [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) в настройках пакета npm. Выберите GitHub Actions, владельца, репозиторий, файл `release.yml`, окружение `npm` и разрешение `npm publish`. У новой настройки есть два дня для первого успешного выпуска. Долгоживущий токен не требуется.
-4. Запустите `Publish a reviewed version` вручную из `main`. Укажите точную стабильную версию без префикса `v`. Workflow проверяет версию и репозиторий перед публикацией. Используйте GitHub-hosted runner с npm 11.5.1 или новее.
+В настройках [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) пакет связан с репозиторием `fullstakilla/playsteps`, файлом `release.yml` и окружением `npm`, доступным только из `main`. Задание получает краткосрочный доступ через OIDC. Секрет `NPM_TOKEN` не требуется.
 
 Пока репозиторий приватный, npm не формирует [подтверждение происхождения сборки](https://docs.npmjs.com/trusted-publishers/#automatic-provenance-generation). При выпуске публичного пакета через доверенный процесс из публичного репозитория npm сформирует его автоматически. После открытия репозитория можно добавить ссылки на README и Issues в `homepage` и `bugs.url`.

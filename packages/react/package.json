@@ -1,6 +1,6 @@
 {
   "name": "playsteps",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Headless React interactions for custom flows, onboarding and year-in-review experiences.",
   "type": "module",

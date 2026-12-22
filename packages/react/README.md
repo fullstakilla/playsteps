@@ -18,22 +18,57 @@ npm install playsteps
 
 ## Первый пример
 
+`<Reward />` работает самостоятельно. Чтобы показать кнопку перехода после открытия промокода, передайте `onContinue`.
+
 ```tsx
 import { ScratchReveal } from 'playsteps'
 
-export function Reward() {
+export function Reward({ onContinue }: { onContinue?: () => void }) {
   return (
     <ScratchReveal.Root threshold={0.55}>
-      <ScratchReveal.Surface>
-        <ScratchReveal.Content>
-          <strong>Ваш промокод — TRAIL15</strong>
-        </ScratchReveal.Content>
-        <ScratchReveal.Cover style={{ background: 'navy', color: 'white' }}>
-          Сотрите слой
-        </ScratchReveal.Cover>
-      </ScratchReveal.Surface>
-      <ScratchReveal.Trigger>Показать сразу</ScratchReveal.Trigger>
+      {({ revealed }) => (
+        <>
+          <ScratchReveal.Surface>
+            <ScratchReveal.Content>
+              <strong>Ваш промокод — TRAIL15</strong>
+            </ScratchReveal.Content>
+            <ScratchReveal.Cover style={{ background: 'navy', color: 'white' }}>
+              Сотрите слой
+            </ScratchReveal.Cover>
+          </ScratchReveal.Surface>
+          {!revealed && <ScratchReveal.Trigger>Показать сразу</ScratchReveal.Trigger>}
+          {revealed && onContinue && (
+            <button type="button" onClick={onContinue}>
+              Далее
+            </button>
+          )}
+        </>
+      )}
     </ScratchReveal.Root>
+  )
+}
+```
+
+## Та же механика в Flow
+
+Сохраните первый пример в `Reward.tsx`. В соседнем файле передайте `flow.next` в `Reward`. После открытия промокода пользователь сам выбирает момент перехода. Кнопка «Заново» перезапускает сценарий и восстанавливает стираемый слой.
+
+```tsx
+import { Flow } from 'playsteps'
+import { Reward } from './Reward'
+
+export function RewardFlow() {
+  return (
+    <Flow.Root>
+      <Flow.Step id="reward">{(flow) => <Reward onContinue={flow.next} />}</Flow.Step>
+      <Flow.Step id="end">
+        {(flow) => (
+          <button type="button" onClick={flow.restart}>
+            Заново
+          </button>
+        )}
+      </Flow.Step>
+    </Flow.Root>
   )
 }
 ```
