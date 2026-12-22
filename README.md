@@ -2,6 +2,8 @@
 
 **English** · [Русский](README.ru.md) · [npm](https://www.npmjs.com/package/playsteps) · [MIT](LICENSE)
 
+[Interactive demo](apps/playground/prototype/README.md) · Four stories and four standalone components. Run `pnpm gallery` after installing dependencies to build the offline HTML file.
+
 Build interactive onboarding, quizzes and year-in-review stories in React. PlaySteps handles interaction state, gestures and navigation. You supply the content, markup and styles.
 
 Use a single component anywhere, or combine several in a `Flow`. No global provider or stylesheet is required.

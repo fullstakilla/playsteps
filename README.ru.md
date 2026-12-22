@@ -2,6 +2,8 @@
 
 [English](README.md) · **Русский** · [npm](https://www.npmjs.com/package/playsteps) · [MIT](LICENSE)
 
+[Интерактивное демо](apps/playground/prototype/README.md) · Четыре сценария и четыре отдельных компонента. После установки зависимостей запустите `pnpm gallery`, чтобы собрать автономный HTML-файл.
+
 Собирайте онбординг, викторины и персональные итоги из четырёх независимых механик. Используйте их отдельно или объединяйте в `Flow`. Все компоненты, хуки и типы импортируются из корня пакета `playsteps`.
 
 [Установка и API](packages/react/README.md) · [Изменения](packages/react/CHANGELOG.md) · [Подготовка выпуска](CONTRIBUTING.ru.md#выпуск)

@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "pnpm --filter playsteps build",
+    "gallery": "pnpm build && node scripts/gallery.mjs",
     "dev": "pnpm --filter playground dev",
     "docs": "pnpm --filter docs dev",
     "build:apps": "pnpm --filter playground build && pnpm --filter docs build",

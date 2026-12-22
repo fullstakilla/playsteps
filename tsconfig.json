@@ -15,6 +15,7 @@
   "include": [
     "packages/react/src",
     "apps/*/*.tsx",
+    "apps/playground/prototype/*.tsx",
     "apps/*/*.ts",
     "apps/storybook/.storybook",
     "tests",
