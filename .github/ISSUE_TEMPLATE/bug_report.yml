@@ -1,0 +1,26 @@
+name: Bug report
+description: Share a reproducible problem with a PlaySteps component.
+body:
+  - type: markdown
+    attributes:
+      value: For vulnerabilities, follow the [security policy](https://github.com/fullstakilla/playsteps/security/policy). Remove secrets and personal data from reproductions.
+  - type: input
+    id: versions
+    attributes:
+      label: Environment
+      description: Include PlaySteps, React, browser and OS versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest example you can. Mention whether the component runs inside Flow and which input method you used.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

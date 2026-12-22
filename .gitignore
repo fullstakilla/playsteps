@@ -10,3 +10,14 @@ playwright-report
 .vitest
 
 *.tgz
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
