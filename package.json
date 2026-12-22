@@ -1,0 +1,58 @@
+{
+  "name": "playsteps-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "pnpm --filter playsteps build",
+    "dev": "pnpm --filter playground dev",
+    "docs": "pnpm --filter docs dev",
+    "build:apps": "pnpm --filter playground build && pnpm --filter docs build",
+    "lint": "biome lint --diagnostic-level=warn .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "pnpm --filter playground build && playwright test",
+    "check:package": "pnpm --filter playsteps validate && node scripts/inspect.mjs && size-limit",
+    "check": "pnpm build && pnpm types && pnpm lint && pnpm format:check && pnpm test && pnpm check:package && pnpm e2e",
+    "changeset": "changeset",
+    "demo": "pnpm build && pnpm --filter playground build && node scripts/offline.mjs",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release:check": "pnpm check && pnpm --filter docs build && node scripts/release-pack.mjs"
+  },
+  "size-limit": [
+    {
+      "path": "packages/react/dist/index.js",
+      "gzip": true,
+      "brotli": false,
+      "limit": "20 kB"
+    }
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "^19.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "playsteps": "workspace:*",
+    "@vitest/browser-playwright": "5.1.2",
+    "vitest": "5.1.2",
+    "vitest-browser-react": "2.3.0",
+    "playwright": "1.66.1",
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1",
+    "@changesets/cli": "3.2.0",
+    "size-limit": "14.3.0",
+    "@size-limit/file": "14.3.0",
+    "vite": "8.4.5",
+    "@vitejs/plugin-react": "6.4.0",
+    "esbuild": "^0.27.0"
+  }
+}

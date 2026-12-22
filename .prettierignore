@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+storybook-static
+test-results
+playwright-report
+.DS_Store
+*.tsbuildinfo
+pnpm-lock.yaml
+
+.vitest

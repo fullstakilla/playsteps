@@ -1,0 +1,61 @@
+.story {
+  max-width: 460px;
+  margin: 20px auto;
+  background: #f4f4ee;
+  padding: 24px;
+  color: #20382b;
+  font: 16px/1.5 system-ui;
+  border-radius: 20px;
+}
+.story button {
+  padding: 10px 18px;
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: #164637;
+  color: white;
+  border-radius: 20px;
+  margin: 6px 6px 6px 0;
+}
+.story button:disabled {
+  opacity: 0.55;
+}
+.story button[aria-pressed='true'] {
+  background: #923605;
+}
+.story [data-state='covered'],
+.story [data-state='revealed'],
+.story [data-side] {
+  background: #d7ebb9;
+  padding: 20px;
+  border-radius: 16px;
+  margin-block: 12px;
+  overflow: hidden;
+}
+.story .foil,
+.story .fog {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(45deg, #393778, #393778 12px, #474480 12px, #474480 24px);
+  color: white;
+  cursor: crosshair;
+}
+.story input {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+}
+.story fieldset {
+  border: none;
+}
+.story .awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.story .award {
+  flex: 1;
+}
+.story [data-side='back'] {
+  background: #f6cb90;
+}

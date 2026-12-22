@@ -1,0 +1,49 @@
+name: Publish a reviewed version
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Exact stable version from packages/react/package.json'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/check.yml
+  publish:
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Verify the requested version and repository
+        working-directory: packages/react
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict')
+          const pkg = require('./package.json')
+          assert.match(pkg.version, /^\d+\.\d+\.\d+$/)
+          assert.equal(pkg.version, process.env.RELEASE_VERSION)
+          assert.equal(pkg.repository?.url, 'git+https://github.com/' + process.env.GITHUB_REPOSITORY + '.git')
+          assert.equal(pkg.repository?.directory, 'packages/react')
+          JS
+      - run: node scripts/release-pack.mjs
+      - name: Publish the checked archive with npm trusted publishing
+        working-directory: packages/react
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: npm publish "./playsteps-${RELEASE_VERSION}.tgz" --access public --registry=https://registry.npmjs.org/

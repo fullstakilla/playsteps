@@ -1,0 +1,16 @@
+{
+  "vcs": { "enabled": false },
+  "files": {
+    "includes": [
+      "**",
+      "!!**/dist",
+      "!!**/node_modules",
+      "!!**/storybook-static",
+      "!!**/test-results",
+      "!!**/playwright-report",
+      "!!**/coverage"
+    ]
+  },
+  "formatter": { "enabled": false },
+  "linter": { "enabled": true }
+}
