@@ -95,7 +95,7 @@ pnpm build
 pnpm dev
 ```
 
-Open the URL Vite prints to try a hiking recap or an individual interaction. Run `pnpm docs` for Storybook. Both demos use Russian copy. To make a self-contained HTML demo, run `pnpm demo` and open `apps/playground/dist/playground.html`.
+Open the URL Vite prints to try a hiking recap or an individual interaction. Visit `/prototype/` for the eight interactive examples. Run `pnpm gallery` to generate a standalone site in `apps/playground/dist/gallery/`. Run `pnpm docs` for Storybook. Both demos use Russian copy. To make a self-contained HTML demo, run `pnpm demo` and open `apps/playground/dist/playground.html`.
 
 ## Contribute
 

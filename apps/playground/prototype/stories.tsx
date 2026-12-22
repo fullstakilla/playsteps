@@ -17,13 +17,13 @@ export const steps = [
   ['cover', 'distance', 'routes', 'award', 'stats'],
   ['welcome', 'style', 'mood', 'mix'],
   ['gift', 'coupon', 'order', 'receipt'],
-  ['space', 'q1', 'q2', 'q3', 'score'],
+  ['space', ...questions.map((_, i) => 'q' + (i + 1)), 'score'],
 ]
 export const hints = [
   ['Flow', 'Guess', 'CardDeck', 'ScratchReveal', 'DrillDown'],
   ['Flow', 'CardDeck', 'Flow', 'DrillDown'],
   ['Flow', 'ScratchReveal', 'Flow', 'DrillDown'],
-  ['Flow', 'Guess', 'Guess', 'Guess', 'Flow'],
+  ['Flow', ...questions.map(() => 'Guess'), 'Flow'],
 ]
 const brands = ['ТРЕЙЛ', 'бит.', 'Мякоть', 'ОРБИТА']
 export function Bar({ index }: { index: number }) {
@@ -436,9 +436,7 @@ export function Space() {
           </>
         )}
       </Flow.Step>
-      {quizStep(0)}
-      {quizStep(1)}
-      {quizStep(2)}
+      {questions.map((_, i) => quizStep(i))}
       <Flow.Step id="score">
         {(f) => (
           <>
@@ -448,7 +446,7 @@ export function Space() {
             </h2>
             <div className="score">
               {score}
-              <span> / 3</span>
+              <span> / {questions.length}</span>
             </div>
             <div className="results">
               {questions.map((q, i) => (

@@ -31,10 +31,14 @@ const bundle = await build({
   ],
 })
 const asset = (end) => bundle.outputFiles.find((f) => f.path.endsWith(end)).text
-const license = readFileSync(
+const license = [
+  'LICENSE',
+  'node_modules/react/LICENSE',
+  'packages/react/node_modules/@radix-ui/react-slot/LICENSE',
   parent + '/node_modules/@fontsource-variable/golos-text/LICENSE',
-  'utf8',
-)
+]
+  .map((file) => readFileSync(file, 'utf8'))
+  .join('\n')
 const doc = readFileSync(root + '/index.html', 'utf8')
   .replace(
     '</head>',
@@ -45,7 +49,8 @@ const doc = readFileSync(root + '/index.html', 'utf8')
     () =>
       '<script type="module">' + asset('.js').replaceAll('</script', '<\\/script') + '</script>',
   )
-const target = root + '/dist/PlaySteps.html'
-mkdirSync(dirname(target), { recursive: true })
-writeFileSync(target, doc)
-console.log(target)
+for (const target of [root + '/dist/PlaySteps.html', parent + '/dist/gallery/index.html']) {
+  mkdirSync(dirname(target), { recursive: true })
+  writeFileSync(target, doc)
+  console.log(target)
+}

@@ -31,126 +31,123 @@ export function Scratch({
 }) {
   const solo = kind === 'solo',
     coffee = kind === 'coffee'
-  const [progress, setProgress] = useState(0)
+  const [fraction, setFraction] = useState(0)
   const [threshold, setThreshold] = useState(40)
   const [brush, setBrush] = useState(54)
-  const [round, setRound] = useState(0)
-  const reset = () => {
-    setProgress(0)
-    setRound((n) => n + 1)
-  }
+  const limit = threshold / 100
   return (
-    <ScratchReveal.Root
-      key={round}
-      brushSize={brush}
-      threshold={threshold / 100}
-      onProgress={(p) => setProgress(Math.round(p * 100))}
-      onReveal={() => setProgress(100)}
-    >
-      {({ revealed }) => (
-        <>
-          <div className="scratch-copy" aria-live="polite">
-            <h2>
-              {coffee
-                ? revealed
-                  ? 'Кофе за наш счёт!'
-                  : 'Что под слоем?'
-                : solo
+    <ScratchReveal.Root brushSize={brush} threshold={limit} onProgress={setFraction}>
+      {({ revealed, reset }) => {
+        const percent = revealed ? 100 : Math.min(99, Math.floor((fraction * 100) / limit))
+        function startOver() {
+          setFraction(0)
+          reset()
+        }
+        return (
+          <>
+            <div className="scratch-copy" aria-live="polite">
+              <h2>
+                {coffee
                   ? revealed
-                    ? 'Подарок открыт!'
-                    : 'Сотри и открой'
-                  : revealed
-                    ? 'Покоритель вершин'
-                    : 'Твой знак года'}
-            </h2>
-            <p>
-              {revealed
-                ? coffee
-                  ? 'Выбери напиток для своего купона.'
+                    ? 'Кофе за наш счёт!'
+                    : 'Что под слоем?'
                   : solo
-                    ? 'Поменяй настройки и попробуй снова.'
-                    : 'Ты побывал на семи вершинах за один год!'
-                : 'Проведи пальцем или мышью по карточке.'}
-            </p>
-          </div>
-          <div className="ticket">
-            <ScratchReveal.Surface>
-              <ScratchReveal.Content>
-                {coffee ? (
-                  <>
-                    <Icon name="coffee" size={50} />
-                    <b>Кофе в подарок</b>
-                    <small>Любой напиток до 300 мл</small>
-                  </>
-                ) : solo ? (
-                  <>
-                    <Icon name="sparkle" size={46} />
-                    <b>−25%</b>
-                    <small>Промокод PLAY25</small>
-                  </>
-                ) : (
-                  <>
-                    <Mountains crop />
-                    <span className="badge">
-                      <Icon name="mountain" size={46} />7 ВЕРШИН
-                    </span>
-                  </>
-                )}
-              </ScratchReveal.Content>
-              <ScratchReveal.Cover className="foil">
-                <div>
-                  <Icon name="ScratchReveal" size={38} />
-                  <b>Сотри здесь</b>
-                </div>
-              </ScratchReveal.Cover>
-            </ScratchReveal.Surface>
-          </div>
-          {solo ? (
-            <div className="controls">
-              <label>
-                Размер кисти <b>{brush} px</b>
-                <input
-                  type="range"
-                  min="22"
-                  max="90"
-                  value={brush}
-                  onChange={(e) => setBrush(e.target.valueAsNumber)}
-                />
-              </label>
-              <label>
-                Порог открытия <b>{threshold}%</b>
-                <input
-                  type="range"
-                  min={15}
-                  max={90}
-                  value={threshold}
-                  onChange={(e) => {
-                    setThreshold(e.target.valueAsNumber)
-                    reset()
-                  }}
-                />
-              </label>
+                    ? revealed
+                      ? 'Подарок открыт!'
+                      : 'Сотри и открой'
+                    : revealed
+                      ? 'Покоритель вершин'
+                      : 'Твой знак года'}
+              </h2>
+              <p>
+                {revealed
+                  ? coffee
+                    ? 'Выбери напиток для своего купона.'
+                    : solo
+                      ? 'Поменяй настройки и попробуй снова.'
+                      : 'Ты побывал на семи вершинах за один год!'
+                  : 'Проведи пальцем или мышью по карточке.'}
+              </p>
             </div>
-          ) : (
-            <div className="scratch-meter">
-              <div>
-                <i style={{ width: Math.min(100, (100 * progress) / threshold) + '%' }} />
+            <div className="ticket">
+              <ScratchReveal.Surface>
+                <ScratchReveal.Content>
+                  {coffee ? (
+                    <>
+                      <Icon name="coffee" size={50} />
+                      <b>Кофе в подарок</b>
+                      <small>Любой напиток до 300 мл</small>
+                    </>
+                  ) : solo ? (
+                    <>
+                      <Icon name="sparkle" size={46} />
+                      <b>−25%</b>
+                      <small>Промокод PLAY25</small>
+                    </>
+                  ) : (
+                    <>
+                      <Mountains crop />
+                      <span className="badge">
+                        <Icon name="mountain" size={46} />7 ВЕРШИН
+                      </span>
+                    </>
+                  )}
+                </ScratchReveal.Content>
+                <ScratchReveal.Cover className="foil">
+                  <div>
+                    <Icon name="ScratchReveal" size={38} />
+                    <b>Сотри здесь</b>
+                  </div>
+                </ScratchReveal.Cover>
+              </ScratchReveal.Surface>
+            </div>
+            {solo ? (
+              <div className="controls">
+                <label>
+                  Размер кисти <b>{brush} px</b>
+                  <input
+                    type="range"
+                    min="22"
+                    max="90"
+                    value={brush}
+                    onChange={(e) => setBrush(e.target.valueAsNumber)}
+                  />
+                </label>
+                <label>
+                  Порог открытия <b>{threshold}%</b>
+                  <input
+                    type="range"
+                    min={15}
+                    max={90}
+                    value={threshold}
+                    onChange={(e) => {
+                      setThreshold(e.target.valueAsNumber)
+                      startOver()
+                    }}
+                  />
+                </label>
               </div>
-              {revealed ? 'Готово' : Math.min(100, Math.round((progress / threshold) * 100)) + '%'}
-            </div>
-          )}
-          {revealed ? (
-            <Next go={go ?? reset} icon={solo ? 'reset' : 'arrow'}>
-              {coffee ? 'Выбрать кофе' : solo ? 'Ещё раз' : 'Все итоги'}
-            </Next>
-          ) : (
-            <ScratchReveal.Trigger className="next ghost">
-              Открыть сразу
-              <Icon name="sparkle" />
-            </ScratchReveal.Trigger>
-          )}
-        </>
-      )}
+            ) : (
+              <div className="scratch-meter">
+                <div>
+                  <i style={{ width: percent + '%' }} />
+                </div>
+                {revealed ? 'Готово' : percent + '%'}
+              </div>
+            )}
+            {revealed ? (
+              <Next go={go ?? startOver} icon={solo ? 'reset' : 'arrow'}>
+                {coffee ? 'Выбрать кофе' : solo ? 'Ещё раз' : 'Все итоги'}
+              </Next>
+            ) : (
+              <ScratchReveal.Trigger className="next ghost">
+                Открыть сразу
+                <Icon name="sparkle" />
+              </ScratchReveal.Trigger>
+            )}
+          </>
+        )
+      }}
     </ScratchReveal.Root>
   )
 }
@@ -466,7 +463,9 @@ export function Question({
             </div>
           )}
           {result ? (
-            <Next go={go}>{index === 2 ? 'Мой результат' : 'Следующий вопрос'}</Next>
+            <Next go={go}>
+              {index === questions.length - 1 ? 'Мой результат' : 'Следующий вопрос'}
+            </Next>
           ) : (
             <Next disabled={!value} go={submit}>
               Ответить

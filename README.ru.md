@@ -41,6 +41,7 @@ pnpm dev
 | Команда                        | Что получится                                                                 |
 | ------------------------------ | ----------------------------------------------------------------------------- |
 | `pnpm build`                   | ESM и типы в `packages/react/dist`                                            |
+| `pnpm gallery`                 | Восемь примеров в одном HTML и сайт в `apps/playground/dist/gallery/`         |
 | `pnpm demo`                    | Автономный `apps/playground/dist/playground.html` для открытия с диска        |
 | `pnpm build:apps`              | Статические версии Playground и Storybook после сборки библиотеки             |
 | `pnpm lint`                    | Линтинг Biome                                                                 |

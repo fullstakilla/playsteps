@@ -17,7 +17,7 @@
     "format:check": "prettier --check .",
     "types": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "pnpm --filter playground build && playwright test",
+    "e2e": "pnpm --filter playground build && node scripts/gallery.mjs && playwright test",
     "check:package": "pnpm --filter playsteps validate && node scripts/inspect.mjs && size-limit",
     "check": "pnpm build && pnpm types && pnpm lint && pnpm format:check && pnpm test && pnpm check:package && pnpm e2e",
     "changeset": "changeset",
