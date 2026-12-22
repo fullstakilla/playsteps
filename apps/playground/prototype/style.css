@@ -74,10 +74,7 @@ p {
   grid-column: 1/-1;
   z-index: 2;
 }
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.app-name {
   font-size: 24px;
   font-weight: 750;
   letter-spacing: -1.15px;
@@ -1422,13 +1419,8 @@ dialog[open] {
   .top {
     padding: 0 15px;
   }
-  .logo {
+  .app-name {
     font-size: 20px;
-    gap: 5px;
-  }
-  .logo svg {
-    width: 29px;
-    height: 29px;
   }
   .product,
   .tools span {

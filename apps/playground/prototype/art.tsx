@@ -50,15 +50,6 @@ export function Icon({ name, size = 21 }: { name: string; size?: number }) {
     </svg>
   )
 }
-export function Mark() {
-  return (
-    <svg aria-hidden="true" width="36" height="34" viewBox="0 0 36 34">
-      <path fill="#ad9afa" d="M1 7q0-4 4-2l14 9q4 3 0 6L5 29q-4 2-4-2z" />
-      <path fill="#8254ef" d="M10 5q0-4 4-2l17 11q4 3 0 6L14 31q-4 2-4-2Z" />
-      <path fill="#5525d1" d="M10 8.3 19 14q4 3 0 6l-9 5.7Z" />
-    </svg>
-  )
-}
 
 function Pine({ x, y, h, tone }: { x: number; y: number; h: number; tone: string }) {
   return (

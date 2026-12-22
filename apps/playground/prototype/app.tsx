@@ -1,7 +1,7 @@
 // Four story variations and four standalone components at /prototype/?variant=trip.
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Icon, Mark, Thumb } from './art'
+import { Icon, Thumb } from './art'
 import { Travel, Music, Cafe, Space, Solo } from './stories'
 import storySource from './stories.tsx?raw'
 import uiSource from './mechanics.tsx?raw'
@@ -249,10 +249,7 @@ function App() {
         >
           <Icon name="menu" />
         </button>
-        <div className="logo">
-          <Mark />
-          PlaySteps
-        </div>
+        <div className="app-name">PlaySteps</div>
         <div className="product">Playground</div>
         <div className="tools">
           <button
