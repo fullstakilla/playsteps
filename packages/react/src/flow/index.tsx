@@ -15,20 +15,25 @@ import { inert } from '../internal/inert'
 import { transition } from './route'
 import type { FlowApi, FlowProps, FlowState, StepProps } from '../types'
 
-const FlowContext = /* @__PURE__ */ createContext<FlowApi | null>(null)
-function useFlow() {
+type FlowContextValue = {
+  api: FlowApi
+  activeStep: { current: HTMLDivElement | null }
+}
+const FlowContext = /* @__PURE__ */ createContext<FlowContextValue | null>(null)
+function useFlowContext() {
   return useRequired(FlowContext, 'Flow.Root')
 }
-export { useFlow }
+export function useFlow() {
+  return useFlowContext().api
+}
 
 const Step = /* @__PURE__ */ forwardRef<HTMLDivElement, StepProps>(function Step(
   { id, durationMs: _durationMs, children, ...rest },
   ref,
 ) {
-  const flow = useFlow()
+  const { api: flow, activeStep } = useFlowContext()
   const active = id === flow.currentId
   const visited = useRef(false)
-  const previous = useRef(active)
   const element = useRef<HTMLDivElement>(null)
   const attach = useCallback(
     (node: HTMLDivElement | null) => {
@@ -41,12 +46,9 @@ const Step = /* @__PURE__ */ forwardRef<HTMLDivElement, StepProps>(function Step
   useCommit(() => {
     if (active) {
       visited.current = true
-      const node = element.current
-      if (!previous.current && node && !node.contains(node.ownerDocument.activeElement))
-        node.focus({ preventScroll: true })
+      activeStep.current = element.current
     }
-    previous.current = active
-  }, [active])
+  }, [active, activeStep])
   if (!active && !visited.current) return null
   return (
     <InteractionContext.Provider value={{ active, pause: flow.pause }}>
@@ -84,6 +86,20 @@ function Root(props: FlowProps) {
     finished: false,
   })
   const [epoch, remount] = useReducer((x: number) => x + 1, 0)
+  const activeStep = useRef<HTMLDivElement | null>(null)
+  const previous = useRef({ id: value.currentId, epoch })
+  const restartFocus = useRef<boolean | null>(null)
+  useCommit(() => {
+    // An accepted restart commits the new state before replacing the old steps.
+    // Wait for the fresh tree so focus is not sent to a node about to disappear.
+    if (restartFocus.current !== null && previous.current.epoch === epoch) return
+    const focus = restartFocus.current ?? previous.current.id !== value.currentId
+    previous.current = { id: value.currentId, epoch }
+    restartFocus.current = null
+    const node = activeStep.current
+    if (focus && node && !node.contains(node.ownerDocument.activeElement))
+      node.focus({ preventScroll: true })
+  }, [epoch, value.currentId])
   const index = ids.indexOf(value.currentId)
   if (index < 0 || value.history.some((id) => !ids.includes(id)))
     throw new Error('Invalid Flow state')
@@ -110,6 +126,8 @@ function Root(props: FlowProps) {
     previous: () => change((s) => transition(ids, s, { type: 'previous' })),
     goTo: (id) => change((s) => transition(ids, s, { type: 'goTo', id })),
     restart() {
+      const node = activeStep.current
+      const hadFocus = node?.contains(node.ownerDocument.activeElement) ?? false
       // A controlled parent can veto a restart, just like any other transition.
       change(
         () => ({ currentId: first, history: [], finished: false }),
@@ -119,14 +137,16 @@ function Root(props: FlowProps) {
             accepted.currentId === first &&
             !accepted.finished &&
             !accepted.history.length
-          )
+          ) {
+            restartFocus.current = hadFocus
             remount()
+          }
         },
       )
     },
   }
   return (
-    <FlowContext.Provider key={epoch} value={api}>
+    <FlowContext.Provider key={epoch} value={{ api, activeStep }}>
       {steps}
     </FlowContext.Provider>
   )

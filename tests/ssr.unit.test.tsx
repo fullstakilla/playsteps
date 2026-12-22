@@ -48,3 +48,18 @@ test('invalid configurations fail at the public boundary', () => {
     'DrillDown.Root',
   )
 })
+
+test('Flow counts mapped steps between a static intro and result', () => {
+  const html = renderToString(
+    <Flow.Root>
+      <Flow.Step id="intro">{({ count }) => `Total steps: ${count}`}</Flow.Step>
+      {['earth', 'mars'].map((id) => (
+        <Flow.Step key={id} id={id}>
+          {id}
+        </Flow.Step>
+      ))}
+      <Flow.Step id="result">Result</Flow.Step>
+    </Flow.Root>,
+  )
+  expect(html).toContain('Total steps: 4')
+})

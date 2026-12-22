@@ -109,10 +109,10 @@ Escape closes the nearest open panel from within its controls or content. The cl
 
 ## Flow
 
-Each direct child of `Flow.Root` must be a `Flow.Step` with a unique, stable ID. Keep the sequence fixed until the root is remounted. [See the two-step example](../README.md#reuse-it-in-a-flow).
+Each direct child of `Flow.Root` must be a `Flow.Step` with a unique, stable ID. You can mix individual steps and arrays returned by `map()` in the same root. Keep the sequence fixed until the root is remounted. [See the two-step example](../README.md#reuse-it-in-a-flow).
 
 - Access navigation from the step render function or call `useFlow()` in a component inside the step.
 - `next()` advances, or marks the last step finished and fires `onFinish`. `goTo(id)` branches. `previous()` follows the actual visit history.
 - Read `currentId`, `index`, `count`, `isLast`, `canPrevious`, `finished` and `paused` for custom navigation.
 - Set a positive `durationMs` on a step for timed progression. `const resume = flow.pause()` acquires one pause. Call `resume()` to release it.
-- Visited steps remain mounted while hidden. Pause your own media and timers when their step is inactive. `restart()` clears history and remounts the steps.
+- Visited steps remain mounted while hidden. When a step becomes inactive, `DrillDown` requests that its panel close. Pause your own media and timers when their step is inactive. `restart()` clears history and remounts the steps. If focus was inside the active step, a successful restart returns it to the new first step unless a child has already taken focus.

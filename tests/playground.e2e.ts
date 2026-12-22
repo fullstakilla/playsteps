@@ -70,6 +70,7 @@ test('a keyboard user can reveal, open details, go back and restart on a narrow 
   await press('Второй путь →')
   await press('К итогам →')
   await press('Ещё раз')
+  await expect(page.locator('[data-step="estimate"]')).toBeFocused()
   await expect(page.getByRole('slider')).toHaveValue('25')
 })
 test('playground passes automated accessibility checks', async ({ page }) => {

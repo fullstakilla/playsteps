@@ -97,8 +97,10 @@ export type FlowApi = FlowState & {
   pause(): () => void
   restart(): void
 }
+// JSX can interleave individual steps and arrays produced by map().
+type StepChildren = ReactElement | readonly StepChildren[]
 export type FlowProps = Control<FlowState> & {
-  children: ReactElement | readonly ReactElement[]
+  children: StepChildren
   onFinish?: (finalState: FlowState) => void
 }
 export type StepProps = Omit<Box, 'children' | 'id'> & {
