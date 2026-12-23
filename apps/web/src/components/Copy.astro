@@ -1,41 +1,19 @@
 ---
+import { exampleSource } from '@playsteps/examples/snippets'
 import { Icon } from '@playsteps/examples/controls'
 interface Props {
   lang: 'en' | 'ru'
-  component?: string
-  snippet?: string
+  component: string
+  snippet: string
 }
 const { lang, component, snippet } = Astro.props
 const ru = lang === 'ru'
-const command = 'npm install playsteps'
-const label = component
-  ? ru
-    ? 'Скопировать JSX'
-    : 'Copy JSX'
-  : ru
-    ? 'Скопировать команду установки $ npm install playsteps'
-    : 'Copy install command $ npm install playsteps'
-const text = snippet
-  ? `import { ${component} } from 'playsteps'
-
-export function Example() {
-  return (
-${snippet
-  .split('\n')
-  .map((line) => '    ' + line)
-  .join('\n')}
-  )
-}`
-  : command
+const label = ru ? 'Скопировать JSX' : 'Copy JSX'
+const text = exampleSource(component, snippet)
 ---
 
-<button class={component ? 'clip' : 'command'} type="button" aria-label={label} data-copy={text}>
-  {!component && (
-    <span class="dollar" aria-hidden="true">
-      $
-    </span>
-  )}
-  <span class="idle">{component ? (ru ? 'Копировать' : 'Copy') : command}</span>
+<button class="clip" type="button" aria-label={label} data-copy={text}>
+  <span class="idle">{ru ? 'Копировать' : 'Copy'}</span>
   <span class="success">{ru ? 'Скопировано' : 'Copied!'}</span>
   <Icon name="copy" size={16} />
 </button>

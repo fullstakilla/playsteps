@@ -1,0 +1,206 @@
+.ps-player {
+  font-family: var(--ui, system-ui, sans-serif);
+  --ps-accent: currentColor;
+  text-align: center;
+  container-type: inline-size;
+}
+.ps-player *,
+.ps-player *::before,
+.ps-player *::after {
+  box-sizing: border-box;
+}
+.ps-player [hidden] {
+  display: none;
+}
+.ps-player [data-ps-part='segment'] {
+  height: 5px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.ps-player [data-ps-part='header'] {
+  padding: 20px 20px 0;
+  gap: 4px;
+}
+.ps-player [data-ps-part='close'] {
+  font-size: 28px;
+  line-height: 1;
+  padding: 0 6px;
+}
+.ps-player [data-ps-part='footer'] {
+  padding: 12px 20px 22px;
+  gap: 10px;
+}
+.ps-player [data-ps-part='slide'] {
+  padding: 0 22px;
+}
+.ps-player button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.ps-player :where(button:disabled) {
+  opacity: 0.4;
+  cursor: default;
+}
+.ps-player :where(button:focus-visible) {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.ps-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 100%;
+  padding: 12px 0 20px;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.ps-scene > * {
+  max-width: 100%;
+  flex: none;
+}
+.ps-scene h2 {
+  margin: 0;
+  white-space: pre-line;
+  font: 800 clamp(26px, 10.9cqw, 52px)/1.01 var(--fun, system-ui, sans-serif);
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+.ps-scene p {
+  margin: 14px auto 0;
+  font-size: clamp(15px, 4.6cqw, 19px);
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  text-wrap: balance;
+  white-space: pre-line;
+}
+.ps-scene .sticker {
+  width: 62%;
+  max-height: 48cqw;
+  margin: 0 0 6cqw;
+  color: #1b1721;
+}
+.ps-player .ps-next,
+.ps-player .ps-back,
+.ps-launch,
+.ps-scene button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  padding: 10px 19px;
+  border-radius: 60px;
+  font: 650 16px/1.2 var(--ui, system-ui, sans-serif);
+  cursor: pointer;
+  background: #191722;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.ps-player .ps-next {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+}
+.ps-player[data-dark] .ps-next,
+:where(.ps-player)[data-dark] .ps-deck-nav button {
+  background: #fffaf0;
+  color: #191722;
+}
+.ps-player .ps-next span,
+.ps-player .ps-back {
+  font-size: 22px;
+  line-height: 1;
+}
+.ps-player .ps-back {
+  width: 50px;
+  min-height: 50px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border: 2px solid;
+}
+.ps-player .ps-next:focus-visible,
+.ps-scene button:focus-visible {
+  outline-color: #7450ff;
+}
+.ps-scene .ps-action {
+  margin: 16px 3px 0;
+  background: #fffdf5;
+  color: #1a1721;
+  border: 2px solid;
+}
+.ps-scene [data-step] {
+  width: 100%;
+}
+.ps-prize,
+.ps-detail,
+.ps-deck {
+  width: 96%;
+  margin-top: 24px;
+  color: #191722;
+  background: #fffaf0;
+  border: 2px solid;
+  border-radius: 20px;
+  box-shadow: 0 4px;
+  overflow: hidden;
+}
+.ps-prize > div {
+  display: grid;
+  place-items: center;
+  min-height: 108px;
+  padding: 16px;
+  font-weight: 800;
+  font-size: 21px;
+}
+.ps-prize > div:where(:last-child:not(:first-child)) {
+  cursor: crosshair;
+  background: linear-gradient(120deg, #ad9bf6, #ffcfe6, #b5eef6, #f9e3be, #d2b6fd);
+}
+.ps-scene .ps-number {
+  font: 800 17cqw/1 var(--fun, system-ui, sans-serif);
+  letter-spacing: -0.06em;
+  margin-top: 22px;
+}
+.ps-scene input {
+  width: 90%;
+  height: 28px;
+  accent-color: currentColor;
+  color: inherit;
+  cursor: pointer;
+}
+.ps-deck {
+  padding: 18px 10px;
+  cursor: grab;
+  user-select: none;
+  box-shadow:
+    0 4px,
+    6px 8px #9175e0;
+}
+.ps-deck [data-side] > div {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.ps-deck-nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 18px;
+  font-weight: 700;
+}
+.ps-scene .ps-deck-nav button {
+  padding: 0;
+  width: 44px;
+  font-size: 20px;
+}
+.ps-detail {
+  margin: 18px auto 0;
+  padding: 16px;
+  font-weight: 600;
+  white-space: pre-line;
+}
+.ps-scene .ps-detail button {
+  display: block;
+  margin: 14px auto 0;
+}

@@ -1,0 +1,22 @@
+---
+import { Gallery } from '@playsteps/examples/gallery'
+import '@fontsource-variable/golos-text'
+import '@playsteps/examples/gallery.css'
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href={import.meta.env.BASE_URL + 'favicon.svg'} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PlaySteps Playground</title>
+  </head>
+  <body>
+    <Gallery homeHref={import.meta.env.BASE_URL + 'ru/playground/'} client:only="react">
+      <a slot="fallback" href={import.meta.env.BASE_URL + 'ru/'}>
+        PlaySteps
+      </a>
+    </Gallery>
+  </body>
+</html>

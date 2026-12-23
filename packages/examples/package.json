@@ -3,11 +3,17 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./docs/*": "./src/docs/*",
+    "./story-docs/*": "./src/stories/docs/*",
+    "./sticker": "./src/sticker.tsx",
     "./stories": "./src/stories/index.tsx",
     "./stories.css": "./src/stories/examples.css",
-    "./ticket": "./src/ticket.tsx",
+    "./onboarding": "./src/onboarding.tsx",
     "./controls": "./src/gallery/art.tsx",
     "./studio": "./src/studio.tsx",
+    "./viewer": "./src/builder/Viewer.tsx",
+    "./builder": "./src/builder/Builder.tsx",
+    "./builder.css": "./src/builder/editor.css",
     "./gallery": "./src/gallery/Gallery.tsx",
     "./gallery.css": "./src/gallery/style.css",
     "./snippets": "./src/snippets.ts"

@@ -18,6 +18,7 @@
     "types": "tsc --noEmit && pnpm --filter web check",
     "test": "vitest run",
     "e2e": "pnpm --filter playground build && node scripts/gallery.mjs && pnpm --filter web build && playwright test",
+    "check:pages": "playwright test --config playwright.pages.config.ts",
     "check:package": "pnpm --filter playsteps validate && node scripts/inspect.mjs && size-limit",
     "check": "pnpm build && pnpm types && pnpm lint && pnpm format:check && pnpm test && pnpm check:package && pnpm e2e",
     "changeset": "changeset",

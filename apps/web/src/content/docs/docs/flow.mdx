@@ -1,0 +1,97 @@
+---
+title: Flow
+description: Build a sequence with branching paths. Flow tracks the route people take while you supply the layout and controls.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import ComponentDemo from '../../../components/ComponentDemo.astro'
+
+Build a sequence with branching paths. Flow tracks the route people take while you supply the layout and controls.
+
+## Standalone
+
+Choose Solo to jump straight to confirmation or Team to see an extra step. Select Edit to return to the step you actually came from.
+
+<ComponentDemo name="Plan" />
+
+## Inside Stories
+
+Nest the whole `Flow.Root` inside one `Stories.Slide`. The inner steps only change the workspace setup. Progress at the top counts slides. Save to unlock the next slide, or select Restart to repeat the setup.
+
+<ComponentDemo name="Plan" story />
+
+The example passes `finished` from `onStateChange` to the outer slide’s `canAdvance`. Restarting updates it too. For a linear sequence, you can use [Stories](../stories/) on its own.
+
+Leave autoplay off for a slide that requires input. The step and slide have independent clocks. Visited slides stay mounted, so pause a nested timer when needed using `useStories` and `useFlow`.
+
+## Customize the design
+
+`Flow.Root` adds no container, toolbar, or progress indicator. Place your own controls inside a `Flow.Step`. The `useFlow()` hook exposes the same API as the step render function.
+
+```tsx
+import { useFlow } from 'playsteps'
+
+export function Actions() {
+  const flow = useFlow()
+  if (flow.finished) {
+    return (
+      <button type="button" onClick={flow.restart}>
+        Restart
+      </button>
+    )
+  }
+  return (
+    <div className="actions">
+      <button type="button" disabled={!flow.canPrevious} onClick={flow.previous}>
+        Back
+      </button>
+      <button type="button" onClick={flow.next}>
+        {flow.isLast ? 'Finish' : 'Continue'}
+      </button>
+    </div>
+  )
+}
+```
+
+Style steps with `className`, `data-step` holding the step ID, and `data-state` set to `active` or `inactive`. Preserve `[hidden]`. Use `data-gesture-ignore` for your own gesture-sensitive widgets inside Stories.
+
+## API
+
+Import `Flow` and `useFlow` from `playsteps`. Types include `FlowProps`, `StepProps`, `FlowState`, and `FlowApi`.
+
+### Flow.Root
+
+| Prop                     | Behavior                                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `children`               | One or more direct `Flow.Step` children, including arrays from `map()`. Give the root a fresh `key` if the list or order of IDs changes. |
+| `defaultState`           | Initial snapshot. Defaults to the first step, an empty `history`, and `finished` set to `false`.                                         |
+| `state`, `onStateChange` | Supply both instead of `defaultState` for external control. The callback also works alone. All IDs must exist.                           |
+| `onFinish(finalState)`   | Receives the accepted `FlowState` on completion. Finishing a nested Flow leaves Stories open.                                            |
+
+### Flow.Step
+
+| Prop                  | Behavior                                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `id: string`          | Unique nonempty string used for navigation and the `data-step` attribute.                                         |
+| `durationMs?: number` | Finite positive milliseconds before `next()`. Omit for manual navigation. Returning to a step restarts its timer. |
+| `children`            | JSX or a function receiving `FlowApi`.                                                                            |
+
+Steps mount on first visit. Once visited they stay mounted, hidden, and inert when inactive. Fields retain their values. Check `currentId` for your own media and side effects.
+
+## useFlow
+
+| Member                             | Purpose                                                                                        |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `currentId`, `history`, `finished` | The fields of `FlowState`. Current step, array of previously visited IDs, and completion flag. |
+| `index`, `count`                   | Zero-based index and number of declared steps. Branches can skip some entries.                 |
+| `canPrevious`, `isLast`            | Whether you can return and whether this is the last declared step.                             |
+| `next()`                           | Go to the next declared step or complete on the last one.                                      |
+| `goTo(id)`                         | Jump to a step. Changing steps adds the previous ID to history.                                |
+| `previous()`                       | Go back along the actual visit history.                                                        |
+| `paused`, `pause()`                | Pause status and timer control. Call the function returned by `pause()` to release that pause. |
+| `restart()`                        | Go to the first step, clear history, and remount the steps.                                    |
+
+After completion, navigation is locked until `restart()`. If focus was inside the active step, restarting moves it to the new first step unless a child already took focus.
+
+The story example uses the local 0.2.0 preview. [Configure Stories](../stories/) · [All components](../)

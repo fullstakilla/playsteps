@@ -1,0 +1,44 @@
+.phrases {
+  width: min(100%, 310px);
+  margin: 0 auto;
+  color: #1d1930;
+  text-align: center;
+  user-select: none;
+}
+.phrases [data-side] {
+  padding: 18px 6px;
+  background: #fffaf0;
+  border: 2px solid;
+  border-radius: 20px;
+  box-shadow:
+    0 4px,
+    6px 8px #8970ea;
+  cursor: grab;
+}
+.phrases [data-side='back'] {
+  background: #ffe478;
+}
+.phrases [data-side] > div {
+  margin: 18px 0;
+  font: 800 clamp(22px, 6vw, 32px)/1.2 system-ui;
+  letter-spacing: -0.05em;
+}
+.phrases button {
+  border-radius: 30px;
+  padding: 10px 16px;
+  font: 650 15px system-ui;
+  background: #1d1930;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+.phrase-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 24px;
+}
+.phrase-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

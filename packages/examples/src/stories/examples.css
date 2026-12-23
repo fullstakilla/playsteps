@@ -1,17 +1,17 @@
-:root {
-  color: #1b1922;
-  background: #fffcf4;
-  font:
-    16px/1.45 'Golos Text Variable',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-body {
-  margin: 0;
-}
 .story-examples {
-  width: min(90%, 1100px);
-  margin: clamp(35px, 10vh, 110px) auto;
+  margin-block: clamp(32px, 6vh, 68px) 72px;
+}
+.guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 42px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #5b34d4;
+}
+.guide:hover {
+  text-decoration: underline;
 }
 .story-examples h1 {
   font:
@@ -48,6 +48,7 @@ body {
   font: inherit;
   color: inherit;
   cursor: pointer;
+  line-height: 1.45;
   position: relative;
   text-align: left;
   border: 2px solid;
@@ -62,8 +63,8 @@ body {
 }
 .launch strong {
   display: block;
-  font-size: clamp(20px, 2.1vw, 30px);
-  letter-spacing: -0.055em;
+  font-size: clamp(20px, 1.9vw, 30px);
+  letter-spacing: -0.035em;
 }
 .launch span {
   font-size: clamp(13px, 1.06vw, 16px);
@@ -75,6 +76,7 @@ body {
   right: 6%;
   background: #fffcf4;
   border: 1.6px solid;
+  box-sizing: content-box;
   padding: 7px;
   border-radius: 50%;
   box-shadow: 0 2px currentColor;
@@ -132,7 +134,7 @@ body {
 .stories-row h2 {
   font-size: clamp(32px, 5vh, 44px);
   line-height: 1.04;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
   margin: 24px 0 10px;
 }
 .stories-row p {

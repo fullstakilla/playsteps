@@ -1,0 +1,70 @@
+---
+title: ScratchReveal
+description: Hide a reward under a scratchable cover. People can rub it off with a finger or mouse, or reveal it immediately with a button.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import ComponentDemo from '../../../components/ComponentDemo.astro'
+
+Hide a reward under a scratchable cover. People can rub it off with a finger or mouse, or reveal it immediately with a button.
+
+## Standalone
+
+Drag across the ticket. The cover disappears once 40% of its area is clear. Select Try again to restore it.
+
+<ComponentDemo name="Reward" />
+
+## Inside Stories
+
+The slide uses `canAdvance={revealed}` to wait for the reward. The ticket reports both reveal and reset through `onStateChange`. Try resetting before you advance. Scratching stays inside the ticket.
+
+<ComponentDemo name="Reward" story />
+
+## Customize the design
+
+Place exactly two direct children in `ScratchReveal.Surface` — `Content` and `Cover`. Content sets the size. The cover automatically fills the surface. Give it an opaque background so the reward stays hidden.
+
+```css
+.reward [data-state='covered'] {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.reward [data-state='covered'] > div:last-child {
+  background: linear-gradient(120deg, #ab9bfb, #ffcfe6, #b5eef6);
+}
+```
+
+This example puts `Cover` last. For a different order, give the cover its own `className`. Keep buttons and other interactive elements outside the cover.
+
+## API
+
+Import `ScratchReveal` from `playsteps`. Types include `ScratchProps`, `ScratchState`, and `ScratchApi`.
+
+### ScratchReveal.Root
+
+| Prop                     | Behavior                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `threshold?: number`     | Fraction needed to reveal. Greater than 0 and at most 1. Defaults to `0.55`.                      |
+| `brushSize?: number`     | Brush size in pixels. A positive finite number, default `40`.                                     |
+| `onProgress(fraction)`   | Fraction cleared from 0 to 1. It may still be below 1 when the reward appears.                    |
+| `onReveal(source)`       | Reports `scratch`, `trigger`, or `api` after an accepted reveal.                                  |
+| `defaultState`           | Initial state. Defaults to `{ revealed: false }`.                                                 |
+| `state`, `onStateChange` | Pass both instead of `defaultState` for external control. The callback alone can observe changes. |
+| `children`               | JSX or a function receiving `ScratchApi`.                                                         |
+
+### Parts and controls
+
+| Member                 | Purpose                                                         |
+| ---------------------- | --------------------------------------------------------------- |
+| `Surface`              | Container with `data-state="covered"` or `"revealed"`.          |
+| `Content`              | Hidden from assistive technology and inert until revealed.      |
+| `Cover`                | Handles scratching and unmounts after reveal.                   |
+| `Trigger`              | Keyboard-accessible reveal button. Disabled after reveal.       |
+| `revealed`, `reveal()` | Current state and programmatic reveal.                          |
+| `reset()`              | Clears brush strokes and restores the initial `revealed` value. |
+
+`ScratchState` only stores `revealed`. The partially erased mask stays local to the component. Give a new ticket a fresh React key.
+
+The story example uses the local 0.2.0 preview. [Configure Stories](../stories/) · [All components](../)

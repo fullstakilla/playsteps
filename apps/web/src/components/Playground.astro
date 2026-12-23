@@ -1,0 +1,30 @@
+---
+import { Builder } from '@playsteps/examples/builder'
+import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/dm-sans'
+import '@playsteps/examples/builder.css'
+
+interface Props {
+  lang: 'en' | 'ru'
+}
+const { lang } = Astro.props
+const ru = lang === 'ru'
+---
+
+<!doctype html>
+<html {lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href={import.meta.env.BASE_URL + 'favicon.svg'} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ base: import.meta.env.BASE_URL }}>
+      if (new URLSearchParams(location.search).has('variant')) {
+        location.replace(base + 'playground/gallery/' + location.search + location.hash)
+      }
+    </script>
+    <title>{ru?'Конструктор Stories':'Story builder'} · PlaySteps Playground</title>
+  </head>
+  <body>
+    <Builder {ru} client:load />
+  </body>
+</html>

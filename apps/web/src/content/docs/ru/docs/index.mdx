@@ -2,6 +2,31 @@
 title: Быстрый старт
 ---
 
+import { Code } from '@astrojs/starlight/components'
+import { exampleSource, storySnippet } from '@playsteps/examples/snippets'
+
+## Онбординг со Stories
+
+[Попробуйте онбординг на главной](../). В примере ниже `Stories.Trigger` открывает модальное окно. У каждого слайда свой `id`. Индикатор прогресса, кнопки и свайпы работают по умолчанию.
+
+Stories входит в локальную версию 0.2.0. В npm она пока не опубликована.
+
+<Code code={exampleSource('Stories', storySnippet(true))} lang="tsx" title="Onboarding.tsx" />
+
+[API Stories, интерактивные примеры и оформление](stories/)
+
+## Выберите компонент
+
+Каждый пример можно попробовать отдельно и в составе истории. Раскройте код, чтобы скопировать React-компонент и его CSS.
+
+- [ScratchReveal](scratch-reveal/) — стереть слой и открыть бонус.
+- [Guess](guess/) — принять прогноз и сравнить с ответом.
+- [CardDeck](card-deck/) — листать и переворачивать карточки.
+- [DrillDown](drill-down/) — раскрыть подробности без перехода со слайда.
+- [Flow](flow/) — провести пользователя по разным веткам сценария.
+
+## Как собрать свой сценарий с Flow
+
 Установите PlaySteps в проект с React 18.3 или 19.
 
 ```sh
@@ -23,4 +48,4 @@ export function Story() {
 }
 ```
 
-[Попробуйте компоненты](/ru/#components) по отдельности или откройте готовые сценарии в [Playground](/playground/).
+[Попробуйте компоненты](../#components) по отдельности или [соберите свою историю в Playground](../playground/).

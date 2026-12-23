@@ -1,0 +1,12 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro'
+---
+
+<Search />
+
+<script>
+  // Starlight adds the platform shortcut after rendering the translated label.
+  const button = document.querySelector<HTMLButtonElement>('site-search [data-open-modal]')
+  const shortcut = button?.querySelector('kbd')?.textContent?.trim()
+  if (button?.ariaLabel && shortcut) button.ariaLabel += ' ' + shortcut
+</script>

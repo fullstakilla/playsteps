@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 
 test.use({ baseURL: 'http://127.0.0.1:4174' })
 test.beforeEach(async ({ page }) => {
-  await page.goto('/stories/')
+  await page.goto('/ru/stories/')
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0)
 })
 

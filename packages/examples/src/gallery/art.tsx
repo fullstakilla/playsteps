@@ -1,6 +1,17 @@
 import { useId } from 'react'
 
 const lines: Record<string, string> = {
+  share: 'M12 15V3m-5 5 5-5 5 5M8 11H4v10h16V11h-4',
+  external: 'M14 4h6v6m0-6L10 14m0-9H4v15h15v-6',
+  up: 'm6 15 6-6 6 6',
+  Text: 'M4 8V5h16v3M12 5v14m-4 0h8',
+  Flow: 'M12 3v6m-7 6v-4h14v4M2 15h6v5H2zm14 0h6v5h-6z',
+  none: 'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6 18 18 6',
+  pen: 'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',
+  trash: 'M3 6h18m-15 0 1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7',
+  undo: 'M9 5 4 10l5 5M4 10h10q6 0 6 8',
+  redo: 'M15 5l5 5-5 5m5-5H10q-6 0-6 8',
+  layers: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   left: 'm15 6-6 6 6 6',
   right: 'm9 6 6 6-6 6',

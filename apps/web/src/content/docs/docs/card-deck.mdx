@@ -1,0 +1,74 @@
+---
+title: CardDeck
+description: Build a deck of two-sided cards. CardDeck remembers the active card and which cards you have flipped.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import ComponentDemo from '../../../components/ComponentDemo.astro'
+
+Build a deck of two-sided cards. CardDeck remembers the active card and which cards you have flipped.
+
+## Standalone
+
+Flip the first card to see its translation. Swipe or use the buttons below the deck, then return to the first card. It still shows the translation.
+
+<ComponentDemo name="Phrases" />
+
+## Inside Stories
+
+Swipe a card to change the word. Swipe outside the deck to change slides. Pick a word and select Next to see it on the second slide. Go back to choose another word.
+
+<ComponentDemo name="Phrases" story />
+
+## Customize the design
+
+The example uses `hidden={deck.activeId !== word}` to show just the selected card. Omit `hidden` to lay out all the cards in a row. Style each card using `data-active` and `data-side`.
+
+```css
+.phrases [data-active='true'] {
+  border: 2px solid #1d1930;
+}
+
+.phrases [data-side='back'] {
+  background: #ffe478;
+}
+```
+
+Preserve `[hidden]` on card faces. For a layered stack, use `offset` from the card render function and keep unreachable actions out of the tab order. Provide buttons for people who cannot swipe.
+
+## API
+
+Import `CardDeck` from `playsteps`. Types include `DeckProps<Id>`, `DeckState<Id>`, `DeckApi<Id>`, and `CardApi`. The type `Id` extends `string`.
+
+### CardDeck.Root
+
+| Prop                     | Behavior                                                                                                                          |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `ids: readonly Id[]`     | A nonempty list of unique, nonempty strings. Use a new React `key` on the root when changing the list or order.                   |
+| `defaultState`           | Initial `{ activeId, flippedIds }`. The first card is active and all faces start on the front by default.                         |
+| `state`, `onStateChange` | Supply both instead of `defaultState` for external control. All IDs must belong to `ids`. The callback alone can observe changes. |
+| `children`               | JSX or a function receiving `DeckApi<Id>`.                                                                                        |
+
+### Deck parts
+
+| Part                              | Purpose                                                                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `CardDeck.SwipeArea`              | Optional horizontal swipe surface. Nested buttons and inputs keep their own interactions.                                              |
+| `CardDeck.Card`                   | Requires a `cardId` from `ids`. Accepts JSX or a function receiving `CardApi`. Inactive cards remain visible unless explicitly hidden. |
+| `CardDeck.Front`, `CardDeck.Back` | Faces inside a card. The inactive face receives `hidden`.                                                                              |
+| `CardDeck.Flip`                   | Button inside a card. Its `aria-pressed` state reflects the flipped side.                                                              |
+
+### DeckApi and CardApi
+
+| Member                   | Purpose                                                           |
+| ------------------------ | ----------------------------------------------------------------- |
+| `activeId`, `flippedIds` | The current card ID and the list of flipped IDs.                  |
+| `canNext`, `canPrevious` | Whether a neighboring card is available in that direction.        |
+| `next()`, `previous()`   | Move one card. Navigation stops at the ends.                      |
+| `select(id)`, `flip(id)` | Select or flip a specific card. Flipping preserves the selection. |
+| `reset()`                | Restore the initial deck state.                                   |
+
+Each card’s `CardApi` includes `active`, `flipped`, zero-based `index`, and `offset`, the card index minus the active index. Its `select()` and `flip()` methods operate on that card without arguments.
+
+The story example uses the local 0.2.0 preview. [Configure Stories](../stories/) · [All components](../)

@@ -6,7 +6,7 @@
 
 Build onboarding stories in React. `Stories` opens a responsive modal with segmented progress, keyboard navigation, swipes and optional autoplay. Use your own JSX on every slide. Mix in individual interactions or use the lower-level `Flow` for branching.
 
-Try the [three Stories examples](packages/examples/src/stories/index.tsx) locally with `pnpm web` at `/stories/`. The examples on this branch use PlaySteps 0.2.0.
+Try the [three Stories examples](packages/examples/src/stories/index.tsx) locally with `pnpm web` at `/stories/`. Find the API and customization guide at `/docs/stories/`. The examples on this branch use PlaySteps 0.2.0.
 
 | Component                                  | What it does                                                          |
 | ------------------------------------------ | --------------------------------------------------------------------- |
@@ -122,7 +122,17 @@ pnpm build
 pnpm dev
 ```
 
-The Astro site lives in `apps/web`. Use Node.js 22.23.4+ and pnpm. After installing dependencies, run `pnpm web` for the English homepage at `/`, its Russian translation at `/ru/`, quick start at `/docs/`, and the interactive gallery at `/playground/`. Run `pnpm build:web` to generate the static site in `apps/web/dist`.
+The Astro site lives in `apps/web`. Use Node.js 22.23.4+ and pnpm. After installing dependencies, run `pnpm web` for the English homepage at `/`, its Russian translation at `/ru/`, quick start at `/docs/`, and the live Stories builder at `/playground/`. Edit a template, play the result, or export the React files. Drafts stay in this browser, one per language. The original gallery is available at `/playground/gallery/`. Run `pnpm build:web` to generate the static site in `apps/web/dist`.
+
+**Share** creates a link to a standalone player at `/play/`. The URL fragment holds the compressed story, including answers and rewards. Anyone with the link can read it. Create a fresh link after edits. A localhost link works only on the same device. To share across devices, open Playground on a host the recipients can reach.
+
+### GitHub Pages
+
+Run `pnpm check:pages` to build the site for `https://fullstakilla.github.io/playsteps/` and verify navigation and shared stories in Chromium. Install the browser once with `pnpm exec playwright install chromium`. Set `SITE_URL` to the full deployment URL to test a different domain or path.
+
+Choose **GitHub Actions** in **Settings → Pages** once. Run **Actions → Deploy PlaySteps to GitHub Pages → Run workflow** on `main`. The workflow reads the Pages URL, tests the production build and deploys only `apps/web/dist`. The npm release is separate.
+
+### Other demos
 
 Open the URL Vite prints to try a hiking recap or an individual interaction. Visit `/prototype/` for the eight interactive examples. Run `pnpm gallery` to generate a standalone site in `apps/playground/dist/gallery/`. Run `pnpm docs` for Storybook. Both demos use Russian copy. To make a self-contained HTML demo, run `pnpm demo` and open `apps/playground/dist/playground.html`.
 

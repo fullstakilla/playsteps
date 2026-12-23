@@ -1,0 +1,50 @@
+:root {
+  --ui: 'DM Sans Variable', 'Golos Text Variable', system-ui, sans-serif;
+  --fun: 'Bricolage Grotesque Variable', 'Golos Text Variable', system-ui, sans-serif;
+  font: 16px/1.45 var(--ui);
+  color: #191722;
+  background:
+    radial-gradient(#6551a428 1px, transparent 1.15px) center center/18px 18px,
+    #f2effc;
+}
+body {
+  margin: 0;
+}
+main {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  text-align: center;
+}
+.pv-card {
+  width: min(440px, 90vw);
+  box-sizing: border-box;
+  background: #fffaf0;
+  padding: clamp(22px, 6vw, 48px);
+  margin-block: 28px;
+  border: 2px solid;
+  border-radius: 30px;
+  box-shadow: 0 6px;
+  overflow-wrap: anywhere;
+}
+.pv-card:has(dialog[open]) {
+  display: contents;
+}
+.pv-card:has(dialog[open]) > :not(dialog) {
+  display: none;
+}
+.pv-card > .sticker {
+  width: min(52%, 160px);
+}
+.pv-card h1 {
+  font: 800 clamp(30px, 7vw, 44px)/1.02 var(--fun);
+  letter-spacing: -0.05em;
+  margin: 18px 0 24px;
+}
+.pv-card .ps-launch {
+  min-height: 50px;
+  width: 100%;
+}
+.pv-card .ps-launch:hover {
+  background: #4f2dc2;
+}

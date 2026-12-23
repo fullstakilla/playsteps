@@ -1,7 +1,8 @@
+import { Sticker } from './sticker'
 import { ScratchReveal } from 'playsteps'
 import { Icon } from './gallery/art'
 
-function Buddy() {
+export function Buddy() {
   return (
     <svg
       viewBox="0 0 360 207"
@@ -56,50 +57,12 @@ function Buddy() {
   )
 }
 
-export function Ticket({ lang }: { lang: 'en' | 'ru' }) {
-  const ru = lang === 'ru'
+export function CardStack({ children }: { children: React.ReactNode }) {
   return (
     <div className="stack">
       <div className="sheet peach"></div>
       <div className="sheet lilac"></div>
-      <div className="sheet front">
-        <div className="ticket-header">
-          <span>{ru ? 'СЧАСТЛИВЫЙ БИЛЕТ' : 'LUCKY TICKET'}</span>
-          <span>№ 0042</span>
-        </div>
-        <Buddy />
-        <div className="tear" />
-        <ScratchReveal.Root threshold={0.36} brushSize={46}>
-          {({ revealed, reset }) => (
-            <>
-              <ScratchReveal.Surface className="foilbox">
-                <ScratchReveal.Content className="prize">
-                  {ru ? 'Ваш приз — кофе!' : 'You won a coffee!'} <Icon name="coffee" size={28} />
-                </ScratchReveal.Content>
-                <ScratchReveal.Cover className="foil">
-                  <span>
-                    <Icon name="ScratchReveal" size={26} />
-                    {ru ? 'Сотрите здесь' : 'Scratch here'}
-                  </span>
-                </ScratchReveal.Cover>
-              </ScratchReveal.Surface>
-              <div className="ticket-foot">
-                <i className="barcode" />
-                {revealed ? (
-                  <button onClick={reset} type="button">
-                    <Icon name="reset" size={14} />
-                    {ru ? 'Ещё раз' : 'Try again'}
-                  </button>
-                ) : (
-                  <ScratchReveal.Trigger>
-                    {ru ? 'Открыть сразу' : 'Reveal instantly'} <Icon name="arrow" size={15} />
-                  </ScratchReveal.Trigger>
-                )}
-              </div>
-            </>
-          )}
-        </ScratchReveal.Root>
-      </div>
+      {children}
       <svg viewBox="0 0 132 88" aria-hidden="true" className="scribble">
         <path
           d="M5 8C50 73 107 7 74 6C37 5 38 88 122 63M104 50L124 63L111 83"
@@ -119,6 +82,65 @@ export function Ticket({ lang }: { lang: 'en' | 'ru' }) {
           strokeWidth="8"
         />
       </svg>
+    </div>
+  )
+}
+
+export function Ticket({
+  ru,
+  choice,
+  destination,
+  onChange,
+}: {
+  ru: boolean
+  choice: number
+  destination: string
+  onChange: (revealed: boolean) => void
+}) {
+  return (
+    <div className="ticket">
+      <div className="sheet front pass">
+        <div className="ticket-header">
+          <span>{ru ? 'ПОСАДОЧНЫЙ ТАЛОН' : 'BOARDING PASS'}</span>
+          <span>№ 0042</span>
+        </div>
+        <Sticker n={choice} />
+        <div className="tear" />
+        <ScratchReveal.Root
+          threshold={0.36}
+          brushSize={46}
+          onStateChange={({ revealed }) => onChange(revealed)}
+        >
+          {({ revealed, reveal, reset }) => (
+            <>
+              <ScratchReveal.Surface className="foilbox" aria-live="polite">
+                <ScratchReveal.Content className="prize">{destination}</ScratchReveal.Content>
+                <ScratchReveal.Cover className="foil">
+                  <span>
+                    <Icon name="ScratchReveal" size={26} />
+                    {ru ? 'Сотрите здесь' : 'Scratch here'}
+                  </span>
+                </ScratchReveal.Cover>
+              </ScratchReveal.Surface>
+              <div className="ticket-foot">
+                <i className="barcode" />
+                <button type="button" onClick={revealed ? reset : reveal}>
+                  {revealed ? (
+                    <>
+                      <Icon name="reset" size={14} />
+                      {ru ? 'Ещё раз' : 'Try again'}
+                    </>
+                  ) : (
+                    <>
+                      {ru ? 'Открыть сразу' : 'Reveal instantly'} <Icon name="arrow" size={15} />
+                    </>
+                  )}
+                </button>
+              </div>
+            </>
+          )}
+        </ScratchReveal.Root>
+      </div>
     </div>
   )
 }

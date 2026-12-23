@@ -1,0 +1,85 @@
+---
+title: Guess
+description: Ask someone to predict a value, then compare their guess with the answer. You choose the input and scoring rule.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import ComponentDemo from '../../../components/ComponentDemo.astro'
+
+Ask someone to predict a value, then compare their guess with the answer. You choose the input and scoring rule.
+
+## Standalone
+
+Move the slider and select Check. A guess within two books of the answer counts as correct. Select Try again to edit a submitted guess.
+
+<ComponentDemo name="Quiz" />
+
+## Inside Stories
+
+The slide waits for a submission with `canAdvance={result !== null}`. Even an incorrect guess unlocks the next slide. Compare your prediction with the answer, then go back and reset to lock the slide again.
+
+<ComponentDemo name="Quiz" story />
+
+## Customize the design
+
+`Guess.Root` gives your render function the state and actions. Supply a slider, number input, or set of choices. For a slider, use `valueAsNumber` and associate it with a label. Announce results with `aria-live="polite"`.
+
+For a list of choices, use strings instead of numbers.
+
+```tsx
+import { Guess } from 'playsteps'
+
+export function Season() {
+  return (
+    <Guess.Root initialValue="Winter" answer="Spring">
+      {({ value, setValue, submit, result, reset }) => (
+        <>
+          <select
+            aria-label="Season"
+            value={value}
+            disabled={!!result}
+            onChange={(e) => setValue(e.currentTarget.value)}
+          >
+            <option>Winter</option>
+            <option>Spring</option>
+          </select>
+          <button type="button" onClick={result ? reset : submit}>
+            {result ? 'Try again' : 'Check'}
+          </button>
+          <p aria-live="polite">{result && (result.correct ? 'Correct!' : result.answer)}</p>
+        </>
+      )}
+    </Guess.Root>
+  )
+}
+```
+
+## API
+
+Import `Guess` from `playsteps`. Types include `GuessProps<T>`, `GuessState<T>`, `GuessApi<T>`, and `GuessResult<T>`. The same `T` describes both the guess and the answer.
+
+### Guess.Root
+
+| Prop                       | Behavior                                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------------------------- |
+| `initialValue: T`          | Required initial value and reset target.                                                          |
+| `answer: T`                | Correct answer.                                                                                   |
+| `isCorrect(guess, answer)` | Optional function returning a boolean. Defaults to `Object.is`.                                   |
+| `onSubmit(result)`         | Runs after an accepted submission. The result contains `guess`, `answer`, and `correct`.          |
+| `defaultState`             | Initial snapshot of `{ value, result }`. Usually `initialValue` is enough.                        |
+| `state`, `onStateChange`   | Pass both instead of `defaultState` for external control. The callback alone can observe changes. |
+| `children(api)`            | Required render function.                                                                         |
+
+### GuessApi
+
+| Member                    | Purpose                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `value`, `setValue(next)` | Read and change the prediction before submission.                               |
+| `result`                  | `null` before submission, then a `GuessResult<T>` snapshot.                     |
+| `submit()`                | Checks the current guess. Further submissions and edits are locked until reset. |
+| `reset()`                 | Restores the original `initialValue` and clears the result.                     |
+
+For objects, try `isCorrect={(a, b) => a.id === b.id}`. Give each new question a fresh `key` on `Guess.Root`.
+
+The story example uses the local 0.2.0 preview. [Configure Stories](../stories/) · [All components](../)

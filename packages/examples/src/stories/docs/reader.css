@@ -1,0 +1,46 @@
+.reader {
+  --ps-background: #fff3d4;
+  --ps-accent: #32201b;
+  --ps-radius: 32px;
+  color: var(--ps-accent);
+}
+.reader[data-theme='night'] {
+  --ps-background: #151933;
+  --ps-accent: #d3c4ff;
+}
+.reader::backdrop {
+  background: #101131b8;
+}
+.reader [data-ps-part='slide'] {
+  font:
+    1.4rem/1.5 Georgia,
+    serif;
+}
+.reader h2 {
+  margin: 8vh 0 1.5rem;
+  font:
+    bold clamp(2rem, 8vw, 3.5rem)/1.05 Georgia,
+    serif;
+}
+.reader [aria-pressed] {
+  width: 100%;
+  margin-bottom: 12px;
+  border: 2px solid;
+  border-radius: 16px;
+  padding: 14px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.reader [aria-pressed='true'],
+.reader [data-ps-part='next'] {
+  background: var(--ps-accent);
+  color: var(--ps-background);
+}
+.reader [data-ps-part='next'] {
+  flex: 1;
+}
+.reader [data-ps-part='segment'] {
+  height: 6px;
+}

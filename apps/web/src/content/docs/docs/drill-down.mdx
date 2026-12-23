@@ -1,0 +1,83 @@
+---
+title: DrillDown
+description: Expand the details behind a number or heading. DrillDown links a trigger to its panel and manages visibility.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import ComponentDemo from '../../../components/ComponentDemo.astro'
+
+Expand the details behind a number or heading. DrillDown links a trigger to its panel and manages visibility.
+
+## Standalone
+
+Select 24 trips to see a breakdown by transport. Select the total again or use Hide details. You can also press Escape while focus is on the trigger or inside the panel.
+
+<ComponentDemo name="Breakdown" />
+
+## Inside Stories
+
+The first slide has a 12-second timer. Expand the details and watch the progress bar. The countdown pauses while the panel is open and resumes where it stopped when you close it. You can still advance manually.
+
+<ComponentDemo name="Breakdown" story />
+
+## Customize the design
+
+Here the total itself is a button. The panel accepts any JSX. Target `aria-expanded` on the trigger and `data-state` on the panel.
+
+```css
+.trips [aria-expanded='true'] {
+  color: #5431c0;
+}
+
+.trips [data-state='open'] {
+  border-top: 1px dashed currentColor;
+  padding: 12px;
+}
+```
+
+Preserve the behavior of `hidden`. To use a design system button, pass `asChild` and a single element that forwards attributes, events, and the ref to a real button.
+
+```tsx
+import { DrillDown } from 'playsteps'
+
+export function Stat() {
+  return (
+    <DrillDown.Root>
+      <DrillDown.Trigger asChild>
+        <button type="button" className="stat">
+          24 trips
+        </button>
+      </DrillDown.Trigger>
+      <DrillDown.Content>12 of them by train.</DrillDown.Content>
+    </DrillDown.Root>
+  )
+}
+```
+
+## API
+
+Import `DrillDown` from `playsteps`. Types include `DetailsProps`, `DetailsState`, and `DetailsApi`.
+
+### DrillDown.Root
+
+| Prop                     | Behavior                                                                                                              |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `defaultState`           | Initial state. Defaults to `{ open: false }`.                                                                         |
+| `state`, `onStateChange` | Pass both instead of `defaultState` for external control. The callback receives `{ open }` and also works on its own. |
+| `children`               | JSX or a function receiving `DetailsApi`.                                                                             |
+
+### Parts and controls
+
+| Member                  | Purpose                                                                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `DrillDown.Trigger`     | Toggles the panel. Receives `aria-expanded` and `aria-controls` referencing the panel ID.                                          |
+| `DrillDown.Content`     | Container with an automatically generated `id`. Its `data-state` is `open` or `closed`. Remains mounted with `hidden` when closed. |
+| `DrillDown.Close`       | Closes the panel. Closing on an active slide returns focus to the button that opened it.                                           |
+| `open`, `setOpen(next)` | Panel state and setter from `DetailsApi`.                                                                                          |
+
+The panel expands inline. For a modal dialog, use [Stories](../stories/). Leaving a slide or a [Flow](../flow/) step requests that the open panel close. In controlled mode, apply this change through `onStateChange`.
+
+With focus inside the panel or on its trigger, the first `Escape` closes the panel. Press it again to dismiss the story.
+
+The story example uses the local 0.2.0 preview. [Configure Stories](../stories/) · [All components](../)

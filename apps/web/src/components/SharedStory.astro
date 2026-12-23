@@ -1,0 +1,30 @@
+---
+import { Viewer } from '@playsteps/examples/viewer'
+import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/dm-sans'
+
+interface Props {
+  lang: 'en' | 'ru'
+}
+const { lang } = Astro.props
+const ru = lang === 'ru'
+---
+
+<!doctype html>
+<html {lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={import.meta.env.BASE_URL + 'favicon.svg'} />
+    <title>{ru ? 'История' : 'Story'} · PlaySteps</title>
+  </head>
+  <body>
+    <main>
+      <Viewer {ru} client:load />
+      <noscript>
+        {ru ? 'Для просмотра включите JavaScript.' : 'Enable JavaScript to play this story.'}
+      </noscript>
+    </main>
+  </body>
+</html>

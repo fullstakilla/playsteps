@@ -1,0 +1,284 @@
+.pitch strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+.view-code {
+  border: 1.5px solid #cbc6bd;
+  background: #fffefa;
+}
+.cover {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  padding: 5cqw 6cqw 7cqw;
+}
+.cover:hover {
+  opacity: 1;
+  transform: translateY(-1.3cqw) rotate(-1deg);
+}
+.cover-progress,
+.cover-meta,
+.cover-start {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.cover-progress {
+  gap: 1.4cqw;
+}
+.cover-progress i {
+  height: 1.3cqw;
+  flex: 1;
+  background: #1a182039;
+  border-radius: 2cqw;
+}
+.cover-progress i:first-child {
+  background: var(--ink);
+}
+.cover-meta {
+  font: 650 3.7cqw var(--editor);
+  justify-content: space-between;
+}
+.cover-meta svg,
+.cover-start svg {
+  width: 6cqw;
+  height: 6cqw;
+}
+.cover-title {
+  font: 800 12.2cqw/0.93 var(--fun);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  margin-bottom: 3cqw;
+}
+:lang(ru) .cover-title {
+  font-size: 10.1cqw;
+  line-height: 1;
+}
+.cover-start {
+  gap: 3cqw;
+  justify-content: center;
+  border: 0.6cqw solid;
+  border-radius: 10cqw;
+  height: 13cqw;
+  background: #fffdf6;
+  font-size: 4.7cqw;
+  font-weight: 700;
+}
+.recipe {
+  display: grid;
+  grid-template-columns: 39% 54%;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 64px;
+}
+.recipe .source {
+  min-width: 0;
+  border: 2px solid;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 5px var(--ink);
+}
+.recipe p {
+  margin-top: 16px;
+  font-size: clamp(16px, 1.35vw, 20px);
+  letter-spacing: -0.025em;
+  color: #49454d;
+  line-height: 1.45;
+}
+.recipe small {
+  display: block;
+  margin-top: 18px;
+  color: #595462;
+}
+.story-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 27px;
+}
+.story-links a:not(.btn) {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tour {
+  --pass-edge: #ffb391;
+  --ps-accent: var(--ink);
+  --ps-background: #ffe762;
+  color: var(--ink);
+  text-align: center;
+}
+.tour:has([data-step='choose'][data-state='active']) {
+  --ps-background: #cabbff;
+}
+.tour:has([data-step='ticket'][data-state='active']) {
+  --ps-background: var(--pass-edge);
+}
+.tour:has([data-step='ready'][data-state='active']) {
+  --ps-background: #a4e6cc;
+}
+.tour::backdrop {
+  background: #171328a8;
+  backdrop-filter: blur(5px);
+}
+.tour [data-ps-part='header'] {
+  flex-wrap: nowrap;
+  padding: 12px 12px 0 22px;
+}
+.tour [data-ps-part='segment'] {
+  height: 5px;
+  background: #1a182039;
+}
+.tour [data-ps-part='slide'][data-state='active'] {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+  padding-block: 16px;
+  animation: arrival 0.25s ease-out;
+}
+.tour h2 {
+  font-size: clamp(30px, min(7.2dvh, 12vw), 53px);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.tour p {
+  font-size: clamp(15px, 2.2dvh, 18px);
+  max-width: 34ch;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin-top: 15px;
+}
+.tour .buddy,
+.tour :where([data-step='ready']) > .sticker {
+  height: min(28dvh, 226px);
+  margin-bottom: 4dvh;
+  max-width: 100%;
+}
+.tour [data-ps-part='footer'] {
+  padding: 8px 22px 22px;
+}
+.tour [data-ps-part='close'],
+.tour [data-ps-part='previous'] {
+  display: grid;
+  place-items: center;
+  width: 44px;
+}
+.tour [data-ps-part='previous'] {
+  width: 54px;
+  height: 54px;
+  border: 2px solid;
+}
+.tour .btn {
+  flex: 1;
+}
+.destinations {
+  margin-top: 4dvh;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.destinations button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 800 23px var(--fun);
+  letter-spacing: -0.04em;
+  background: #fffdf5;
+  border: 2px solid;
+  border-radius: 19px;
+  padding: 6px 20px 6px 12px;
+}
+.destinations button[aria-pressed='true'] {
+  background: #ffe762;
+  box-shadow: 0 4px;
+}
+.destinations .sticker {
+  width: min(24%, 11dvh);
+}
+.destinations .sticker ~ svg {
+  margin-left: auto;
+}
+.ticket {
+  flex: none;
+  position: relative;
+  container-type: inline-size;
+  width: min(96%, 46dvh, 335px);
+  aspect-ratio: 1/1.075;
+  margin-top: 4dvh;
+}
+.pass .sticker {
+  height: 43cqw;
+}
+.ticket-foot button {
+  min-height: 38px;
+}
+:lang(ru) .cover-title,
+:lang(ru) .tour h2,
+:lang(ru) .components h2,
+:lang(ru) .strip h2 {
+  letter-spacing: -0.025em;
+}
+@media (max-height: 640px) {
+  .tour [data-ps-part='slide'][data-state='active'] {
+    padding-block: 6px;
+  }
+  .tour h2 {
+    font-size: 30px;
+  }
+  .tour p {
+    margin-top: 8px;
+  }
+  .ticket {
+    width: min(94%, 43dvh);
+    margin-top: 14px;
+  }
+}
+@media (max-width: 780px) {
+  .recipe {
+    grid-template-columns: 100%;
+    gap: 32px;
+    padding-block: 38px;
+  }
+}
+@media (max-width: 400px) {
+  .landing .pitch .actions .btn {
+    gap: 7px;
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .tour {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .tour [data-ps-part='slide'][data-state='active'] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+    align-content: center;
+    justify-items: center;
+  }
+  .tour .buddy,
+  .tour :where([data-step='ready']) > .sticker,
+  .tour .destinations,
+  .tour .ticket {
+    grid-column: 2;
+    grid-row: 1/3;
+    margin: 0;
+  }
+  .tour h2 {
+    align-self: end;
+  }
+  .tour p {
+    align-self: start;
+  }
+  .tour [data-ps-part='footer'] {
+    padding-bottom: 9px;
+  }
+}

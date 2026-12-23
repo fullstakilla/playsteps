@@ -1,179 +1,136 @@
 ---
 import { highlight } from '../highlight'
 import { Icon } from '@playsteps/examples/controls'
-import { Ticket } from '@playsteps/examples/ticket'
+import { Onboarding } from '@playsteps/examples/onboarding'
 import { Studio } from '@playsteps/examples/studio'
-import { names, snippets } from '@playsteps/examples/snippets'
+import { names, snippets, storySnippet } from '@playsteps/examples/snippets'
 import Copy from './Copy.astro'
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource-variable/dm-sans'
+import Site from './Site.astro'
 import '../styles/home.css'
+import '../styles/onboarding.css'
 
 interface Props {
   lang: 'en' | 'ru'
 }
 const { lang } = Astro.props
 const ru = lang === 'ru'
-const docs = ru ? '/ru/docs/' : '/docs/'
-const registry = 'https://www.npmjs.com/package/playsteps'
+const home = import.meta.env.BASE_URL + (ru ? 'ru/' : '')
+const docs = home + 'docs/'
+const guides = {
+  ScratchReveal: 'scratch-reveal',
+  Guess: 'guess',
+  CardDeck: 'card-deck',
+  DrillDown: 'drill-down',
+}
 const description = ru
-  ? 'React-компоненты без готовых стилей для интерактивных историй, онбординга и итогов года.'
-  : 'Headless React components for interactive stories, onboarding, and year-in-review moments.'
-const docsLabel = ru ? 'Документация' : 'Docs'
+  ? 'Создавайте онбординги в формате сторис с PlaySteps Stories для React. Попробуйте интерактивный пример прямо на сайте.'
+  : 'Build story-based onboarding in React with PlaySteps Stories. Try a four-slide interactive demo and copy the JSX.'
+const story = storySnippet(ru)
+const title = ru
+  ? 'PlaySteps Stories — онбординг для React'
+  : 'PlaySteps Stories — Interactive onboarding for React'
 ---
 
-<!doctype html>
-<html lang={lang} id="home">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#fffcf4" />
-    <link rel="alternate" hreflang="en" href="/" />
-    <link rel="alternate" hreflang="ru" href="/ru/" />
-    <title>{ru ? 'PlaySteps — интерактивные компоненты для React' : 'PlaySteps — Headless React components for interactive stories'}</title>
-  </head>
-  <body class="landing min-h-screen overflow-x-clip">
-    <header class="nav wrap relative flex items-center">
-      <a class="brand" href="#home">
-        PlaySteps
-      </a>
-      <nav id="navigation">
-        <a href="#components">{ru ? 'Компоненты' : 'Components'}</a>
-        <a href="/playground/">Playground</a>
-        <a href={docs}>{docsLabel}</a>
-        <a href={registry} target="_blank" rel="noreferrer">
-          npm <Icon name="arrow" size={17} />
-        </a>
-        <a
-          href={ru ? '/' : '/ru/'}
-          hreflang={ru ? 'en' : 'ru'}
-          lang={ru ? 'en' : 'ru'}
-          aria-label={ru ? 'EN — English' : 'RU — Русский'}
-        >
-          {ru ? 'EN' : 'RU'}
-        </a>
-      </nav>
-      <a class="topcta" href={docs}>
-        {ru ? 'Начать' : 'Get started'} <Icon name="arrow" size={17} />
-      </a>
-      <button
-        class="menubtn"
-        type="button"
-        aria-label={ru ? 'Меню' : 'Toggle navigation'}
-        aria-controls="navigation"
-        aria-expanded="false"
-      >
-        <Icon name="menu" />
-        <Icon name="close" />
-      </button>
-    </header>
-    <main>
-      <section class="wrap hero flex items-center justify-between">
-        <div class="pitch relative z-1">
-          <h1>
-            {ru ? 'Добавьте' : 'Make your'}
-            <br />
-            {ru ? 'в приложение' : 'app more'}
-            <br />
-            <em>
-              {ru ? 'игру.' : 'playful.'}
-              <svg viewBox="0 0 355 24" fill="none" aria-hidden="true">
-                <path
-                  d="M5 19Q92 -2 349 9Q193 10 126 21"
-                  stroke="currentColor"
-                  stroke-width="5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </em>
-          </h1>
-          <p>{description}</p>
-          <div class="actions">
-            <a class="btn ink explore" href="#components">
-              {ru ? 'Попробовать' : 'Try components'} <Icon name="arrow" size={19} />
-            </a>
-            <Copy lang={lang} />
-          </div>
-        </div>
-        <Ticket client:load lang={lang} />
-      </section>
-      <section id="components" class="wrap components">
+<Site lang={lang} title={title} description={description}>
+  <main>
+    <section class="wrap hero flex items-center justify-between">
+      <Onboarding client:load lang={lang}>
+        <h1>
+          {ru ? 'Онбординг' : 'Onboarding'}
+          <br />
+          {ru ? 'в формате' : 'people want'}
+          <br />
+          <em>
+            {ru ? 'сторис.' : 'to finish.'}
+            <svg viewBox="0 0 355 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 19Q92 -2 349 9Q193 10 126 21"
+                stroke="currentColor"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </em>
+        </h1>
+        <p>
+          <strong>PlaySteps Stories</strong>
+          {ru
+            ? ' — компонент для React. Познакомьте пользователей с продуктом через слайды, вопросы и задания.'
+            : ' is a React component for introducing your product with swipeable slides, questions, and hands-on tasks.'}
+        </p>
+      </Onboarding>
+    </section>
+    <section class="wrap components recipe" id="stories" tabindex="-1">
+      <div>
         <h2>
-          {ru ? 'Компоненты в деле' : 'Meet the components'}
-          <span>.</span>
+          {ru ? 'Начните со' : 'Start with'} <span>Stories.</span>
         </h2>
-        <Studio client:visible={{ rootMargin: '320px' }} lang={lang}>
-          {snippets.map((snippet, i) => (
-            <div data-snippet={i}>
-              <div class="codehead">
-                <Icon name="code" size={17} />
-                {names[i]}.tsx
-                <Copy lang={lang} component={names[i]} snippet={snippet} />
-              </div>
-              <Fragment set:html={highlight(snippet)} />
-            </div>
-          ))}
-        </Studio>
-      </section>
-      <section class="wrap strip">
-        <div>
-          <h2>{ru ? 'Соберите сценарий с Flow.' : 'Put it all together with Flow.'}</h2>
-          <p>
-            {ru
-              ? 'Попробуйте итоги путешествий, музыкальный онбординг и другие истории.'
-              : 'See how the pieces fit in a travel recap, a music app, and more.'}
-          </p>
+        <p>
+          {ru
+            ? 'Добавьте кнопку запуска и два слайда. Stories откроет модальное окно, покажет прогресс и обработает свайпы и нажатия клавиш.'
+            : 'Add a trigger and two slides. Stories opens the dialog, tracks progress, and handles swipes and keyboard navigation.'}
+        </p>
+        <p>
+          {ru
+            ? 'Внутри слайдов можно использовать любые React-компоненты и свои стили.'
+            : 'Use your own React components and styles inside each slide.'}
+        </p>
+        <div class="story-links">
+          <a class="btn ink" href={docs + 'stories/'}>
+            {ru ? 'Документация Stories' : 'Stories docs'} <Icon name="arrow" />
+          </a>
+          <a href={home + 'stories/'}>{ru ? 'Ещё три истории' : 'More stories'}</a>
         </div>
-        <a class="btn ink" href="/playground/">
-          {ru ? 'Открыть Playground' : 'Open playground'} <Icon name="arrow" />
-        </a>
-      </section>
-    </main>
-    <footer class="wrap flex items-center">
-      <a class="brand" href="#home">
-        PlaySteps
+        <small>
+          {ru
+            ? 'Stories доступен в локальной версии 0.2.0. В npm её пока нет.'
+            : 'Stories is in the local 0.2.0 preview, pending release on npm.'}
+        </small>
+      </div>
+      <div class="source">
+        <div class="codehead">
+          <Icon name="code" size={17} /> Stories.tsx
+          <Copy lang={lang} component="Stories" snippet={story} />
+        </div>
+        <Fragment set:html={highlight(story)} />
+      </div>
+    </section>
+    <section id="components" class="wrap components">
+      <h2>
+        {ru ? 'Добавьте интерактивности' : 'Make a slide interactive'}
+        <span>.</span>
+      </h2>
+      <Studio client:visible={{ rootMargin: '320px' }} lang={lang}>
+        {names.map((name, i) => (
+          <div data-snippet={i}>
+            <div class="codehead">
+              <Icon name="code" size={17} />
+              <a
+                href={docs + guides[name] + '/'}
+                aria-label={(ru ? 'Документация ' : 'Docs for ') + name + '.tsx'}
+              >
+                {name}.tsx
+              </a>
+              <Copy lang={lang} component={name} snippet={snippets[name]} />
+            </div>
+            <Fragment set:html={highlight(snippets[name])} />
+          </div>
+        ))}
+      </Studio>
+    </section>
+    <section class="wrap strip">
+      <div>
+        <h2>{ru ? 'Соберите свою историю.' : 'Build your own story.'}</h2>
+        <p>
+          {ru
+            ? 'Добавляйте слайды, меняйте оформление и сразу пробуйте результат.'
+            : 'Add slides, customize the design and try your story as you edit.'}
+        </p>
+      </div>
+      <a class="btn ink" href={home + 'playground/'}>
+        {ru ? 'Открыть Playground' : 'Open playground'} <Icon name="arrow" />
       </a>
-      <span>React 18.3+ · MIT</span>
-      <a href={docs}>{docsLabel}</a>
-      <a href="/playground/">Playground</a>
-      <a href={registry} target="_blank" rel="noreferrer">
-        npm <Icon name="arrow" size={17} />
-      </a>
-    </footer>
-  </body>
-</html>
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>('.menubtn')
-  const menu = document.getElementById('navigation')
-  if (toggle && menu) {
-    const expand = (open: boolean) => {
-      toggle.setAttribute('aria-expanded', String(open))
-      menu.dataset.expanded = String(open)
-    }
-    toggle.addEventListener('click', (event) => {
-      const open = toggle.ariaExpanded !== 'true'
-      expand(open)
-      if (open && event.detail === 0) menu.querySelector('a')?.focus()
-    })
-    menu.addEventListener('focusout', (event) => {
-      if (
-        event.relatedTarget instanceof Node &&
-        !menu.contains(event.relatedTarget) &&
-        event.relatedTarget !== toggle
-      )
-        expand(false)
-    })
-    document.addEventListener('click', (event) => {
-      if (event.target instanceof Node && !toggle.contains(event.target)) expand(false)
-    })
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.ariaExpanded === 'true') {
-        expand(false)
-        toggle.focus()
-      }
-    })
-  }
-</script>
+    </section>
+  </main>
+</Site>

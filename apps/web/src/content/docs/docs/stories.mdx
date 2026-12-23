@@ -1,0 +1,197 @@
+---
+title: Stories
+description: Build a React onboarding tour. Try timed slides, customize the controls and theme, and explore the Stories API.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import StoryDemo from '../../../components/StoryDemo.astro'
+
+Stories opens a sequence of slides in a modal dialog. At widths of 600 CSS pixels or less, the dialog fills the screen. Try the first example, then expand its source.
+
+<StoryDemo name="Welcome" />
+
+[Build a story](../../playground/) · [Story gallery](../../stories/) · [Scratch ticket onboarding](../../) · [API reference](#api)
+
+## Your first story
+
+Stories is part of the local **0.2.0** preview, pending release on npm. Run `pnpm web` from the repository root to try the examples. Use React 18.3 or 19 in your app.
+
+```tsx
+import { Stories } from 'playsteps'
+```
+
+1. Place a `Stories.Trigger` button and one `Stories.Content` inside `Stories.Root`.
+2. Give the dialog an accessible name with `aria-label` or `aria-labelledby`.
+3. Add `Stories.Slide` elements with distinct `id` values as direct children of `Content`. Each slide can contain any JSX.
+
+Progress and navigation work out of the box. Going back preserves input on previously visited slides. Closing the dialog unmounts the slides. Reopening starts a new session on the first slide. Keep any state that should survive between sessions above `Content`.
+
+## Timing and completion
+
+Start the recap and press Pause. The first slide advances after five seconds of active viewing. The last slide waits for Done. Completing the recap changes the launch button to Replay. Dismissing it early skips `onFinish`.
+
+<StoryDemo name="Recap" />
+
+Set `durationMs` only on slides that should advance automatically. Returning to a slide restarts its timer. Holding the background, switching to a hidden tab, interacting with a nested gesture, and opening a `DrillDown` each pause the countdown independently.
+
+A timer on the final slide can finish the story. Collect consent or other explicit decisions through a separate action.
+
+## Customize the design
+
+Choose Paper or Night. The colors change instantly. The Preview button becomes available once you make a choice. Go back to compare the two themes.
+
+<StoryDemo name="Reader" />
+
+### Colors and shape
+
+Set `className="reader"` on `Stories.Content`. Three CSS variables set the base theme. In the example above, a choice changes the dialog’s `data-theme` attribute.
+
+```css
+.reader {
+  --ps-background: #fff3d4;
+  --ps-accent: #32201b;
+  --ps-radius: 32px;
+  color: var(--ps-accent);
+}
+
+.reader::backdrop {
+  background: #101131b8;
+}
+
+.reader [data-ps-part='segment'] {
+  height: 6px;
+}
+```
+
+`--ps-accent` sets the progress fill and the primary button background. For a light accent, set a contrasting text color on `[data-ps-part='next']`. The radius applies to the desktop dialog.
+
+### Custom controls
+
+Pass JSX to `header` or `footer`. Pass `null` to remove the region. Keep a way to close the dialog and pause timed slides.
+
+```tsx
+import { Stories, useStories } from 'playsteps'
+
+function Actions() {
+  const { isLast, canPrevious } = useStories()
+  return (
+    <>
+      {canPrevious && <Stories.Previous>Back</Stories.Previous>}
+      <Stories.Next asChild>
+        <button type="button" className="primary">
+          {isLast ? 'Get started' : 'Continue'}
+        </button>
+      </Stories.Next>
+    </>
+  )
+}
+```
+
+Pass `footer={<Actions />}` to `Stories.Content`. The `Next` button respects `canAdvance` and requests completion on the last slide.
+
+### CSS selectors
+
+Scope selectors to your class to style one story independently of others.
+
+| Element  | Selector or value                                                                  |
+| -------- | ---------------------------------------------------------------------------------- |
+| Dialog   | `[data-ps-part="content"]` and `::backdrop`                                        |
+| Layout   | `data-ps-part` is `header`, `slide`, or `footer`                                   |
+| Slide    | `data-step` holds its `id`. `data-state` is `active` or `inactive`                 |
+| Progress | `data-ps-part` is `progress`, `segment`, or `fill`                                 |
+| Segment  | `data-state` is `past`, `current`, or `future`. `--ps-progress` ranges from 0 to 1 |
+| Buttons  | `data-ps-part` is `previous`, `next`, `pause`, or `close`                          |
+
+For full control, pass `unstyled` to skip the built-in stylesheet. Provide dialog sizing, scrollable slides, mobile layout, visible focus, and progress styles. Preserve `[hidden]` on inactive slides. The native `dialog`, controls, and events still work.
+
+## Components inside a slide
+
+Try [revealing a bonus](../scratch-reveal/#inside-stories), [making a prediction](../guess/#inside-stories), or [picking a card](../card-deck/#inside-stories). For timed slides, see how [DrillDown pauses the clock](../drill-down/#inside-stories). If a choice changes the steps, [nest a Flow inside a slide](../flow/#inside-stories).
+
+## API
+
+Import `Stories` from `playsteps`. The package also exports `StoriesRootProps`, `StoriesContentProps`, `StoriesSlideProps`, `StoriesReason`, `StoriesLabels`, and `StoriesApi`.
+
+### Stories.Root
+
+| Prop                         | Behavior                                                                                      |
+| ---------------------------- | --------------------------------------------------------------------------------------------- |
+| `defaultOpen?: boolean`      | Initial state. Defaults to `false`.                                                           |
+| `open?: boolean`             | Controlled mode. Requires `onOpenChange`. Omit `defaultOpen`.                                 |
+| `onOpenChange(open, reason)` | Reports requests to open or close. External changes to `open` are silent.                     |
+| `onSlideChange(id)`          | Runs on entry to the first slide and after each committed transition. Receives the string ID. |
+| `onFinish()`                 | Runs once after an accepted `finish` closes the dialog. Keep `Root` mounted to receive it.    |
+
+`reason` is one of `trigger`, `close`, `escape`, `backdrop`, `swipe`, or `finish`. In controlled mode, apply an accepted value of `open` on the next render. If you reject an automatic finish, the story waits for manual navigation. Keep the same mode for the lifetime of `Root`.
+
+### Stories.Content
+
+| Prop                              | Behavior                                                                                                  |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `aria-label` or `aria-labelledby` | Required dialog name or reference to the element naming it.                                               |
+| `header?: ReactNode`              | Defaults to `Progress`, `Pause`, and `Close`.                                                             |
+| `footer?: ReactNode`              | Defaults to `Previous` and `Next`.                                                                        |
+| `labels?: Partial<StoriesLabels>` | Override `previous`, `next`, `finish`, `close`, `pause`, `resume`, and `progress`. Defaults to English.   |
+| `gestures?: boolean`              | Defaults to `true`. Setting `false` disables player gestures. Keyboard and backdrop dismissal still work. |
+| `unstyled?: boolean`              | Defaults to `false`. Enable for a custom layout.                                                          |
+
+`Content` accepts `className`, `style`, `ref`, and native dialog attributes. Manage opening and closing through `Root`. For CSP, pass `nonce` to `Content` to apply it to the built-in `style` element too.
+
+### Stories.Slide
+
+| Prop                   | Behavior                                                                                                          |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `id: string`           | Unique, nonempty string. Keep the list and order of slide IDs fixed while the dialog is open.                     |
+| `durationMs?: number`  | A finite positive duration in milliseconds. Omit for manual navigation.                                           |
+| `canAdvance?: boolean` | Defaults to `true`. Setting `false` pauses the timer and blocks next and finish. Back and close remain available. |
+
+Slides mount on first visit. Previously visited slides stay mounted, hidden, and inert. For audio and video, check `currentId` and pause playback yourself.
+
+### Controls and progress
+
+| Component          | Purpose                                                                          |
+| ------------------ | -------------------------------------------------------------------------------- |
+| `Stories.Trigger`  | Launch button inside `Root`. Optional if the app opens the dialog.               |
+| `Stories.Progress` | One segment per slide. The current segment has `aria-current="step"`.            |
+| `Stories.Previous` | Goes back. Disabled on the first slide.                                          |
+| `Stories.Next`     | Goes forward or requests completion on the last slide.                           |
+| `Stories.Pause`    | Only appears on timed slides. Manual pause persists across slides until resumed. |
+| `Stories.Close`    | Dismisses without completing.                                                    |
+
+Buttons accept native `button` props and a `ref`. With `asChild`, supply a single element that forwards props and the ref to a button. Call `event.preventDefault()` in `onClick` to cancel the built-in action. Give icon-only buttons an `aria-label`.
+
+## useStories
+
+Import `useStories` from `playsteps`. Call it inside a component rendered in a slide, header, or footer of `Stories.Content`.
+
+| Member                                | Purpose                                                                 |
+| ------------------------------------- | ----------------------------------------------------------------------- |
+| `currentId`, `index`, `count`         | String ID, zero-based position, and slide count.                        |
+| `isLast`, `canPrevious`, `canAdvance` | Whether this is the last slide and whether back and next are available. |
+| `timed`, `paused`                     | Whether this slide has a timer and whether a pause is active.           |
+| `previous()`, `next()`, `close()`     | Navigate programmatically with the same constraints as the buttons.     |
+| `pause()`                             | Pauses the clock and returns a function that releases this pause.       |
+
+For example, pause while a hint is visible. React runs the returned cleanup function when the hint disappears or the component unmounts.
+
+```tsx
+import { useEffect } from 'react'
+import { useStories } from 'playsteps'
+
+function Hint({ visible }: { visible: boolean }) {
+  const { pause } = useStories()
+  useEffect(() => {
+    if (visible) return pause()
+  }, [visible, pause])
+  return visible ? <p>Pick a theme to continue.</p> : null
+}
+```
+
+## Gestures and keyboard
+
+- Tap the outer 30% on either side of the dialog or swipe horizontally to change slides. Swipe down on the header to dismiss.
+- Left and right arrow keys change slides. `Escape` closes the dialog. `Tab` and `Shift + Tab` cycle focus inside it. Closing returns focus to the trigger.
+- Put `data-gesture-ignore` on the wrapper of a custom slider or map to reserve gestures and arrow keys for that widget. `CardDeck` and `ScratchReveal` already handle their own gestures.
+
+[Explore CardDeck, ScratchReveal, and DrillDown in stories](../../stories/)

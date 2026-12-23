@@ -1,19 +1,5 @@
 ---
-import { StoryExamples } from '@playsteps/examples/stories'
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource-variable/golos-text'
-import '@playsteps/examples/stories.css'
+import StoriesGallery from '../components/StoriesGallery.astro'
 ---
 
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <link rel="icon" href="/favicon.svg" />
-    <title>PlaySteps Stories · Интерактивные примеры</title>
-  </head>
-  <body>
-    <StoryExamples client:load />
-  </body>
-</html>
+<StoriesGallery lang="en" />

@@ -1,0 +1,34 @@
+---
+import DemoPanel from './DemoPanel.astro'
+import { Welcome } from '@playsteps/examples/story-docs/Welcome.tsx'
+import { Recap } from '@playsteps/examples/story-docs/Recap.tsx'
+import { Reader } from '@playsteps/examples/story-docs/Reader.tsx'
+import welcome from '@playsteps/examples/story-docs/Welcome.tsx?raw'
+import recap from '@playsteps/examples/story-docs/Recap.tsx?raw'
+import reader from '@playsteps/examples/story-docs/Reader.tsx?raw'
+import css from '@playsteps/examples/story-docs/reader.css?raw'
+
+const examples = {
+  Welcome: { code: welcome, art: 0, title: ['First visit', 'Первый визит'] },
+  Recap: { code: recap, art: 1, title: ['Reading recap', 'Итоги чтения'] },
+  Reader: { code: reader, art: 2, title: ['Reading mode', 'Режим чтения'] },
+}
+interface Props {
+  name: keyof typeof examples
+}
+const { name } = Astro.props
+const { code, art, title } = examples[name]
+const ru = Astro.currentLocale === 'ru'
+---
+
+<DemoPanel
+  title={title[ru ? 1 : 0]}
+  {art}
+  {name}
+  {code}
+  css={name === 'Reader' ? { file: 'reader.css', code: css } : undefined}
+>
+  {name === 'Welcome' && <Welcome ru={ru} client:load />}
+  {name === 'Recap' && <Recap ru={ru} client:load />}
+  {name === 'Reader' && <Reader ru={ru} client:load />}
+</DemoPanel>

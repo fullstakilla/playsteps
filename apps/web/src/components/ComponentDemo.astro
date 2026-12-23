@@ -1,0 +1,31 @@
+---
+import { Example, type ExampleName } from '@playsteps/examples/docs/Examples.tsx'
+import { source } from '@playsteps/examples/docs/sources.ts'
+import DemoPanel from './DemoPanel.astro'
+
+interface Props {
+  name: ExampleName
+  story?: boolean
+}
+const { name, story = false } = Astro.props
+const ru = Astro.currentLocale === 'ru'
+const scenarios = {
+  Reward: { art: 2, title: ru ? 'Стартовый бонус' : 'Start bonus' },
+  Quiz: { art: 0, title: ru ? 'Книжные итоги' : 'Book recap' },
+  Phrases: { art: 1, title: ru ? 'Урок французского' : 'French lesson' },
+  Breakdown: { art: 0, title: ru ? 'Итоги поездок' : 'Travel recap' },
+  Plan: { art: 2, title: ru ? 'Настройка проекта' : 'Workspace setup' },
+}
+const component = story ? name + 'Story' : name
+const details = story ? { ...scenarios[name], uses: name } : {}
+const file = story ? 'Activity.css' : name + '.css'
+---
+
+<DemoPanel
+  {...details}
+  css={{ file, code: source(file) }}
+  name={component}
+  code={source(component + '.tsx')}
+>
+  <Example {name} {story} {ru} client:load />
+</DemoPanel>

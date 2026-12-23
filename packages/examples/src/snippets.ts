@@ -1,6 +1,6 @@
 export const names = ['CardDeck', 'ScratchReveal', 'Guess', 'DrillDown'] as const
-export const snippets = [
-  `<CardDeck.Root ids={['Orbit', 'Wave', 'Bloom']}>
+export const snippets = {
+  CardDeck: `<CardDeck.Root ids={['Orbit', 'Wave', 'Bloom']}>
   {deck => (
     <CardDeck.SwipeArea>
       {['Orbit', 'Wave', 'Bloom'].map(id => (
@@ -14,7 +14,7 @@ export const snippets = [
     </CardDeck.SwipeArea>
   )}
 </CardDeck.Root>`,
-  `<ScratchReveal.Root threshold={0.4}>
+  ScratchReveal: `<ScratchReveal.Root threshold={0.4}>
   <ScratchReveal.Surface>
     <ScratchReveal.Content>
       20% off
@@ -28,7 +28,7 @@ export const snippets = [
     Reveal
   </ScratchReveal.Trigger>
 </ScratchReveal.Root>`,
-  `<Guess.Root initialValue={25} answer={42}>
+  Guess: `<Guess.Root initialValue={25} answer={42}>
   {g => g.result ? (
     <button onClick={g.reset}>
       Answer: {g.result.answer}. Try again
@@ -44,7 +44,7 @@ export const snippets = [
     </>
   )}
 </Guess.Root>`,
-  `<DrillDown.Root>
+  DrillDown: `<DrillDown.Root>
   <DrillDown.Trigger>
     128 projects
   </DrillDown.Trigger>
@@ -55,4 +55,37 @@ export const snippets = [
     </DrillDown.Close>
   </DrillDown.Content>
 </DrillDown.Root>`,
-] as const
+} as const
+
+export function storySnippet(ru: boolean) {
+  const labels = ru
+    ? `
+    labels={{ next: "Далее", previous: "Назад",
+      finish: "Готово", close: "Закрыть",
+      progress: "Шаг" }}`
+    : ''
+  return `<Stories.Root>
+  <Stories.Trigger>${ru ? 'Начать' : 'Start'}</Stories.Trigger>
+  <Stories.Content aria-label="${ru ? 'Поездка' : 'Trip'}"${labels}>
+    <Stories.Slide id="welcome">
+      <h2>${ru ? 'Куда поедем?' : 'Where to?'}</h2>
+    </Stories.Slide>
+    <Stories.Slide id="ticket">
+      <h2>${ru ? 'Ваш билет' : 'Your ticket'}</h2>
+    </Stories.Slide>
+  </Stories.Content>
+</Stories.Root>`
+}
+
+export function exampleSource(component: string, snippet: string) {
+  return `import { ${component} } from 'playsteps'
+
+export function Example() {
+  return (
+${snippet
+  .split('\n')
+  .map((line) => '    ' + line)
+  .join('\n')}
+  )
+}`
+}

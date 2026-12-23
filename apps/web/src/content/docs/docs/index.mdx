@@ -2,6 +2,31 @@
 title: Quick start
 ---
 
+import { Code } from '@astrojs/starlight/components'
+import { exampleSource, storySnippet } from '@playsteps/examples/snippets'
+
+## Onboarding with Stories
+
+[Try the onboarding on the homepage](../). In this example, `Stories.Trigger` opens a dialog. Give each slide a unique `id`. Progress, controls, and swipe navigation are built in.
+
+Stories is part of the local 0.2.0 preview and isn't available on npm yet.
+
+<Code code={exampleSource('Stories', storySnippet(false))} lang="tsx" title="Onboarding.tsx" />
+
+[Stories API, live examples, and custom styles](stories/)
+
+## Pick a component
+
+Try each example on its own and inside a story. Expand the source to copy the React component and its CSS.
+
+- [ScratchReveal](scratch-reveal/) — scratch a cover to reveal a bonus.
+- [Guess](guess/) — compare a prediction with the answer.
+- [CardDeck](card-deck/) — swipe and flip cards.
+- [DrillDown](drill-down/) — explore details without leaving a slide.
+- [Flow](flow/) — take different paths through a sequence.
+
+## Custom navigation with Flow
+
 Install PlaySteps in a React 18.3 or 19 app.
 
 ```sh
@@ -23,4 +48,4 @@ export function Story() {
 }
 ```
 
-[Try the components](/#components) on their own or explore full stories in the [Playground](/playground/) (in Russian).
+[Try the components](../#components) on their own or [build your own story in the Playground](../playground/).

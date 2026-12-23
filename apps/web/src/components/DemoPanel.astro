@@ -1,0 +1,136 @@
+---
+import { Code } from '@astrojs/starlight/components'
+import { Sticker } from '@playsteps/examples/sticker'
+
+interface Props {
+  title?: string
+  art?: number
+  name: string
+  code: string
+  css?: { file: string; code: string }
+  uses?: string
+}
+const { title, art, name, code, css, uses } = Astro.props
+const ru = Astro.currentLocale === 'ru'
+---
+
+<div class="story-demo not-content" data-example={name} data-art={art}>
+  {title && art !== undefined ? (
+    <>
+      <div>
+        <strong>{title}</strong>
+        <slot />
+      </div>
+      <Sticker n={art} />
+    </>
+  ) : (
+    <slot />
+  )}
+</div>
+<details>
+  <summary>
+    {ru ? 'Показать код' : 'View source'} · {name}.tsx{css && ' + CSS'}
+  </summary>
+  {uses && (
+    <p>
+      {ru ? 'Использует пример выше' : 'Uses the example above'} · <code>{uses}.tsx</code> +{' '}
+      <code>{uses}.css</code>
+    </p>
+  )}
+  {ru && (
+    <p>
+      Для русских подписей передайте <code>ru</code> в <code>{'<' + name + ' ru />'}</code>.
+    </p>
+  )}
+  <Code code={code} lang="tsx" title={name + '.tsx'} />
+  {css && <Code code={css.code} lang="css" title={css.file} />}
+</details>
+
+<style>
+  .story-demo {
+    color: #1a1820;
+    background: #d3baff;
+    border: 2px solid;
+    border-radius: 22px;
+    box-shadow: 0 4px;
+    padding: 18px clamp(18px, 5%, 32px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .story-demo[data-art='1'] {
+    background: #ffb48c;
+  }
+  .story-demo[data-art='2'] {
+    background: #abe9cb;
+  }
+  .story-demo:not([data-art]) {
+    padding: 32px 16px;
+    display: block;
+    color-scheme: light;
+    background: #e8ddff;
+  }
+  .story-demo:is([data-example='Reward'], [data-example='Plan']) {
+    background: #ffdbbe;
+  }
+  .story-demo[data-example='Breakdown'] {
+    background: #baeed9;
+  }
+  .story-demo > :global(.sticker) {
+    width: 32%;
+    max-width: 154px;
+  }
+  .story-demo strong {
+    display: block;
+    font-size: clamp(1.25rem, 3vw, 1.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+  .story-demo :global(button[aria-haspopup='dialog']) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1a1820;
+    color: white;
+    cursor: pointer;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.3;
+    border: 0;
+    border-radius: 999px;
+    min-height: 44px;
+  }
+  .story-demo :global(button[aria-haspopup='dialog'])::before {
+    content: '';
+    border: 6px solid transparent;
+    border-left: 10px solid;
+    border-right: none;
+  }
+  .story-demo :global(button[aria-haspopup='dialog']:hover) {
+    background: #422587;
+  }
+  .story-demo :global(button[aria-haspopup='dialog']:focus-visible) {
+    outline: 3px solid #38245c;
+    outline-offset: 3px;
+  }
+  .story-demo :global(dialog) {
+    color-scheme: light;
+    line-height: 1.45;
+  }
+  .story-demo :global(dialog:not(.reader, .activity-story) h2) {
+    line-height: 1.16;
+    margin-bottom: 0.8em;
+  }
+  @media (max-width: 440px) {
+    .story-demo :global(button[aria-haspopup='dialog']) {
+      padding-inline: 13px;
+      font-size: 0.86rem;
+    }
+    .story-demo > :global(.sticker) {
+      width: 27%;
+    }
+  }
+</style>

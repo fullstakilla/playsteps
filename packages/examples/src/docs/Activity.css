@@ -1,0 +1,24 @@
+.activity-story {
+  --ps-background: #fffaf0;
+  --ps-accent: #291f45;
+  text-align: center;
+}
+.activity-story [data-ps-part='slide'][data-state='active'] {
+  display: grid;
+  align-content: safe center;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 16px;
+}
+.activity-story h2 {
+  font: 800 clamp(26px, 5dvh, 40px)/1.1 system-ui;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin: 0 0 28px;
+}
+.activity-story [data-step='summary'] h2 {
+  color: #5431c0;
+  line-height: 1.25;
+}
+.activity-story [data-ps-part='segment'] {
+  height: 6px;
+}
