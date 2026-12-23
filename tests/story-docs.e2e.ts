@@ -90,8 +90,12 @@ test('gallery header, footer and language switch lead to the right pages', async
 })
 
 test('accessible story examples and custom controls', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'platform', { value: 'Linux x86_64' }),
+  )
   await page.goto('/docs/stories/')
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0)
+  await expect(page.locator('site-search [data-open-modal]')).toHaveAccessibleName('Search Ctrl K')
   const report = await new AxeBuilder({ page }).analyze()
   expect(report.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([])
   await page.getByRole('button', { name: 'Choose a theme' }).click()

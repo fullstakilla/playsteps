@@ -5,8 +5,12 @@ import Search from '@astrojs/starlight/components/Search.astro'
 <Search />
 
 <script>
-  // Starlight adds the platform shortcut after rendering the translated label.
+  // Starlight spaces these flex items visually, but their text otherwise reads as "SearchCtrlK".
   const button = document.querySelector<HTMLButtonElement>('site-search [data-open-modal]')
-  const shortcut = button?.querySelector('kbd')?.textContent?.trim()
-  if (button?.ariaLabel && shortcut) button.ariaLabel += ' ' + shortcut
+  const shortcut = button?.querySelector('kbd')
+  if (button?.ariaLabel && shortcut) {
+    shortcut.before(' ')
+    shortcut.querySelector('kbd')?.after(' ')
+    button.ariaLabel += ' ' + shortcut.textContent.trim()
+  }
 </script>
