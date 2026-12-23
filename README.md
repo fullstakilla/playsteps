@@ -2,6 +2,8 @@
 
 **English** · [Русский](README.ru.md) · [npm](https://www.npmjs.com/package/playsteps) · [MIT](LICENSE)
 
+[Website](https://fullstakilla.github.io/playsteps/) · [Documentation](https://fullstakilla.github.io/playsteps/docs/) · [Playground](https://fullstakilla.github.io/playsteps/playground/)
+
 [Interactive demo](apps/playground/prototype/README.md) · Four stories and four standalone components. Run `pnpm gallery` after installing dependencies to build the offline HTML file.
 
 Build onboarding stories in React. `Stories` opens a responsive modal with segmented progress, keyboard navigation, swipes and optional autoplay. Use your own JSX on every slide. Mix in individual interactions or use the lower-level `Flow` for branching.

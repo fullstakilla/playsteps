@@ -2,11 +2,13 @@
 
 [English](README.md) · **Русский** · [npm](https://www.npmjs.com/package/playsteps) · [MIT](LICENSE)
 
+[Сайт](https://fullstakilla.github.io/playsteps/ru/) · [Документация](https://fullstakilla.github.io/playsteps/ru/docs/) · [Playground](https://fullstakilla.github.io/playsteps/ru/playground/)
+
 [Интерактивное демо](apps/playground/prototype/README.md) · Четыре сценария и четыре отдельных компонента. После установки зависимостей запустите `pnpm gallery`, чтобы собрать автономный HTML-файл.
 
 Собирайте онбординги в формате историй с помощью `Stories`. В версии 0.2.0 доступны адаптивное окно, полоски прогресса, жесты и таймеры. Внутри истории работают все четыре механики. Используйте их отдельно или объединяйте в `Flow`. Все компоненты, хуки и типы импортируются из корня пакета `playsteps`.
 
-[Установка и API](packages/react/README.md) · [Изменения](packages/react/CHANGELOG.md) · [Подготовка выпуска](CONTRIBUTING.ru.md#выпуск)
+[Установка и API](docs/api.ru.md) · [Изменения](packages/react/CHANGELOG.md) · [Подготовка выпуска](CONTRIBUTING.ru.md#выпуск)
 
 ## Установка в приложение
 
@@ -16,14 +18,14 @@ npm install playsteps
 
 Поддерживаются React и React DOM 18.3.x и 19.x. Пакет использует ESM и включает типы TypeScript. У Stories есть базовые стили, которые можно отключить через `unstyled`.
 
-| Компонент                                               | Возможности                                                         |
-| ------------------------------------------------------- | ------------------------------------------------------------------- |
-| [Stories](packages/react/README.md#stories)             | Провести онбординг или показать персональные итоги в модальном окне |
-| [ScratchReveal](packages/react/README.md#scratchreveal) | Стереть слой пальцем, мышью или открыть содержимое кнопкой          |
-| [Guess](packages/react/README.md#guess)                 | Угадать число или сравнить произвольные значения                    |
-| [CardDeck](packages/react/README.md#carddeck)           | Листать и переворачивать карточки                                   |
-| [DrillDown](packages/react/README.md#drilldown)         | Раскрыть детали и вернуть фокус на кнопку                           |
-| [Flow](packages/react/README.md#flow)                   | Объединить шаги, добавить ветвление, историю и таймеры              |
+| Компонент                                     | Возможности                                                         |
+| --------------------------------------------- | ------------------------------------------------------------------- |
+| [Stories](docs/api.ru.md#stories)             | Провести онбординг или показать персональные итоги в модальном окне |
+| [ScratchReveal](docs/api.ru.md#scratchreveal) | Стереть слой пальцем, мышью или открыть содержимое кнопкой          |
+| [Guess](docs/api.ru.md#guess)                 | Угадать число или сравнить произвольные значения                    |
+| [CardDeck](docs/api.ru.md#carddeck)           | Листать и переворачивать карточки                                   |
+| [DrillDown](docs/api.ru.md#drilldown)         | Раскрыть детали и вернуть фокус на кнопку                           |
+| [Flow](docs/api.ru.md#flow)                   | Объединить шаги, добавить ветвление, историю и таймеры              |
 
 Ответы и скрытое содержимое уже доступны в браузере. Если выдача награды зависит от результата, проверьте его на сервере.
 
@@ -112,7 +114,7 @@ export function Quiz() {
 }
 ```
 
-[Рецепты с четырьмя механиками](apps/storybook/recipes.tsx) показывают один и тот же `TravelRound` отдельно и внутри `Flow`. [Руководство по API](packages/react/README.md) описывает состояние и поведение. [Исходники типов](packages/react/src/types.ts) содержат точные типы параметров и событий.
+[Рецепты с четырьмя механиками](apps/storybook/recipes.tsx) показывают один и тот же `TravelRound` отдельно и внутри `Flow`. [Руководство по API](docs/api.ru.md) описывает состояние и поведение. [Исходники типов](packages/react/src/types.ts) содержат точные типы параметров и событий.
 
 ## Проверка
 

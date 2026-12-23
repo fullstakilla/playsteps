@@ -7,9 +7,9 @@ import { exampleSource, storySnippet } from '@playsteps/examples/snippets'
 
 ## Onboarding with Stories
 
-[Try the onboarding on the homepage](../). In this example, `Stories.Trigger` opens a dialog. Give each slide a unique `id`. Progress, controls, and swipe navigation are built in.
+Run `npm install playsteps` in an app with React and React DOM 18.3 or 19. Stories requires PlaySteps 0.2.0 or later.
 
-Stories is part of the local 0.2.0 preview and isn't available on npm yet.
+[Try the onboarding on the homepage](../). In this example, `Stories.Trigger` opens a dialog. Give each slide a unique `id`. Progress, controls, and swipe navigation are built in.
 
 <Code code={exampleSource('Stories', storySnippet(false))} lang="tsx" title="Onboarding.tsx" />
 
@@ -26,12 +26,6 @@ Try each example on its own and inside a story. Expand the source to copy the Re
 - [Flow](flow/) — take different paths through a sequence.
 
 ## Custom navigation with Flow
-
-Install PlaySteps in a React 18.3 or 19 app.
-
-```sh
-npm install playsteps
-```
 
 Give each step a unique `id`. Call `next()` to advance to the next step and `restart()` to return to the beginning.
 

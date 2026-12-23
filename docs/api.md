@@ -1,6 +1,6 @@
 # PlaySteps API
 
-[Quick start](../README.md) · [Русский](../packages/react/README.md) · [Type definitions](../packages/react/src/types.ts)
+[Quick start](../README.md) · [Русский](api.ru.md) · [Type definitions](../packages/react/src/types.ts)
 
 Import only what you use from `playsteps`. Stories controls its dialog through `open`. For Flow and the four standalone interactions use `defaultState` for an initial snapshot, or supply both `state` and `onStateChange` for controlled use. Apply controlled updates on the next render and keep the mode stable for the lifetime of the root.
 

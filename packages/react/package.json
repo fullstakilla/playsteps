@@ -47,6 +47,10 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
+  "homepage": "https://fullstakilla.github.io/playsteps/",
+  "bugs": {
+    "url": "https://github.com/fullstakilla/playsteps/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fullstakilla/playsteps.git",

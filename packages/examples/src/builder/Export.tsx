@@ -30,8 +30,8 @@ export default function MyStory() {
     <>
       <p>
         {ru
-          ? 'Сохраните четыре файла в одной папке и подключите MyStory в React. Нужна локальная версия playsteps 0.2.0.'
-          : 'Save all four files together and render MyStory in React. Requires the local playsteps 0.2.0 preview.'}
+          ? 'Сохраните четыре файла в одной папке и подключите MyStory в React. Нужен пакет playsteps версии 0.2.0 или новее.'
+          : 'Save all four files together and render MyStory in React. Requires playsteps 0.2.0 or later.'}
       </p>
       <div className="pb-files">
         {files.map((f, i) => (
