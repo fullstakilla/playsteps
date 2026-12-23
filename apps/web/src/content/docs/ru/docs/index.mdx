@@ -1,0 +1,26 @@
+---
+title: Быстрый старт
+---
+
+Установите PlaySteps в проект с React 18.3 или 19.
+
+```sh
+npm install playsteps
+```
+
+Каждому шагу нужен свой `id`. Кнопка на первом шаге вызывает `next()`, а на последнем — `restart()`.
+
+```tsx title="Story.tsx"
+import { Flow } from 'playsteps'
+
+export function Story() {
+  return (
+    <Flow.Root>
+      <Flow.Step id="welcome">{(f) => <button onClick={f.next}>Начать</button>}</Flow.Step>
+      <Flow.Step id="finish">{(f) => <button onClick={f.restart}>Повторить</button>}</Flow.Step>
+    </Flow.Root>
+  )
+}
+```
+
+[Попробуйте компоненты](/ru/#components) по отдельности или откройте готовые сценарии в [Playground](/playground/).

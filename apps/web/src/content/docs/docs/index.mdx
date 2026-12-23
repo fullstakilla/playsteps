@@ -1,0 +1,26 @@
+---
+title: Quick start
+---
+
+Install PlaySteps in a React 18.3 or 19 app.
+
+```sh
+npm install playsteps
+```
+
+Give each step a unique `id`. Call `next()` to advance to the next step and `restart()` to return to the beginning.
+
+```tsx title="Story.tsx"
+import { Flow } from 'playsteps'
+
+export function Story() {
+  return (
+    <Flow.Root>
+      <Flow.Step id="welcome">{(f) => <button onClick={f.next}>Start</button>}</Flow.Step>
+      <Flow.Step id="finish">{(f) => <button onClick={f.restart}>Replay</button>}</Flow.Step>
+    </Flow.Root>
+  )
+}
+```
+
+[Try the components](/#components) on their own or explore full stories in the [Playground](/playground/) (in Russian).

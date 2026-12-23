@@ -4,26 +4,28 @@
   "type": "module",
   "packageManager": "pnpm@10.34.10",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "build": "pnpm --filter playsteps build",
     "gallery": "pnpm build && node scripts/gallery.mjs",
     "dev": "pnpm --filter playground dev",
     "docs": "pnpm --filter docs dev",
-    "build:apps": "pnpm --filter playground build && pnpm --filter docs build",
+    "build:apps": "pnpm --filter playground build && pnpm --filter docs build && pnpm --filter web build",
     "lint": "biome lint --diagnostic-level=warn .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "types": "tsc --noEmit",
+    "types": "tsc --noEmit && pnpm --filter web check",
     "test": "vitest run",
-    "e2e": "pnpm --filter playground build && node scripts/gallery.mjs && playwright test",
+    "e2e": "pnpm --filter playground build && node scripts/gallery.mjs && pnpm --filter web build && playwright test",
     "check:package": "pnpm --filter playsteps validate && node scripts/inspect.mjs && size-limit",
     "check": "pnpm build && pnpm types && pnpm lint && pnpm format:check && pnpm test && pnpm check:package && pnpm e2e",
     "changeset": "changeset",
     "demo": "pnpm build && pnpm --filter playground build && node scripts/offline.mjs",
     "version-packages": "changeset version && pnpm install --lockfile-only",
-    "release:check": "pnpm check && pnpm --filter docs build && node scripts/release-pack.mjs"
+    "release:check": "pnpm check && pnpm --filter docs build && node scripts/release-pack.mjs",
+    "web": "pnpm build && pnpm --filter web dev",
+    "build:web": "pnpm build && pnpm --filter web build"
   },
   "size-limit": [
     {

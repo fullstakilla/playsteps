@@ -95,6 +95,8 @@ pnpm build
 pnpm dev
 ```
 
+The Astro site lives in `apps/web`. Use Node.js 22.23.4+ and pnpm. After installing dependencies, run `pnpm web` for the English homepage at `/`, its Russian translation at `/ru/`, quick start at `/docs/`, and the interactive gallery at `/playground/`. Run `pnpm build:web` to generate the static site in `apps/web/dist`.
+
 Open the URL Vite prints to try a hiking recap or an individual interaction. Visit `/prototype/` for the eight interactive examples. Run `pnpm gallery` to generate a standalone site in `apps/playground/dist/gallery/`. Run `pnpm docs` for Storybook. Both demos use Russian copy. To make a self-contained HTML demo, run `pnpm demo` and open `apps/playground/dist/playground.html`.
 
 ## Contribute

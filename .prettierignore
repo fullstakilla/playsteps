@@ -9,3 +9,5 @@ playwright-report
 pnpm-lock.yaml
 
 .vitest
+
+.astro

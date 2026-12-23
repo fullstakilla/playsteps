@@ -14,6 +14,7 @@
   },
   "include": [
     "packages/react/src",
+    "packages/examples/src",
     "apps/*/*.tsx",
     "apps/playground/prototype/*.tsx",
     "apps/*/*.ts",

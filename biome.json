@@ -4,6 +4,7 @@
     "includes": [
       "**",
       "!!**/dist",
+      "!!**/.astro",
       "!!**/node_modules",
       "!!**/storybook-static",
       "!!**/test-results",
@@ -11,6 +12,8 @@
       "!!**/coverage"
     ]
   },
+  "html": { "experimentalFullSupportEnabled": true },
+  "css": { "parser": { "tailwindDirectives": true } },
   "formatter": { "enabled": false },
   "linter": { "enabled": true }
 }

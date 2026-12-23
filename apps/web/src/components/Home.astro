@@ -1,0 +1,179 @@
+---
+import { highlight } from '../highlight'
+import { Icon } from '@playsteps/examples/controls'
+import { Ticket } from '@playsteps/examples/ticket'
+import { Studio } from '@playsteps/examples/studio'
+import { names, snippets } from '@playsteps/examples/snippets'
+import Copy from './Copy.astro'
+import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/dm-sans'
+import '../styles/home.css'
+
+interface Props {
+  lang: 'en' | 'ru'
+}
+const { lang } = Astro.props
+const ru = lang === 'ru'
+const docs = ru ? '/ru/docs/' : '/docs/'
+const registry = 'https://www.npmjs.com/package/playsteps'
+const description = ru
+  ? 'React-компоненты без готовых стилей для интерактивных историй, онбординга и итогов года.'
+  : 'Headless React components for interactive stories, onboarding, and year-in-review moments.'
+const docsLabel = ru ? 'Документация' : 'Docs'
+---
+
+<!doctype html>
+<html lang={lang} id="home">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fffcf4" />
+    <link rel="alternate" hreflang="en" href="/" />
+    <link rel="alternate" hreflang="ru" href="/ru/" />
+    <title>{ru ? 'PlaySteps — интерактивные компоненты для React' : 'PlaySteps — Headless React components for interactive stories'}</title>
+  </head>
+  <body class="landing min-h-screen overflow-x-clip">
+    <header class="nav wrap relative flex items-center">
+      <a class="brand" href="#home">
+        PlaySteps
+      </a>
+      <nav id="navigation">
+        <a href="#components">{ru ? 'Компоненты' : 'Components'}</a>
+        <a href="/playground/">Playground</a>
+        <a href={docs}>{docsLabel}</a>
+        <a href={registry} target="_blank" rel="noreferrer">
+          npm <Icon name="arrow" size={17} />
+        </a>
+        <a
+          href={ru ? '/' : '/ru/'}
+          hreflang={ru ? 'en' : 'ru'}
+          lang={ru ? 'en' : 'ru'}
+          aria-label={ru ? 'EN — English' : 'RU — Русский'}
+        >
+          {ru ? 'EN' : 'RU'}
+        </a>
+      </nav>
+      <a class="topcta" href={docs}>
+        {ru ? 'Начать' : 'Get started'} <Icon name="arrow" size={17} />
+      </a>
+      <button
+        class="menubtn"
+        type="button"
+        aria-label={ru ? 'Меню' : 'Toggle navigation'}
+        aria-controls="navigation"
+        aria-expanded="false"
+      >
+        <Icon name="menu" />
+        <Icon name="close" />
+      </button>
+    </header>
+    <main>
+      <section class="wrap hero flex items-center justify-between">
+        <div class="pitch relative z-1">
+          <h1>
+            {ru ? 'Добавьте' : 'Make your'}
+            <br />
+            {ru ? 'в приложение' : 'app more'}
+            <br />
+            <em>
+              {ru ? 'игру.' : 'playful.'}
+              <svg viewBox="0 0 355 24" fill="none" aria-hidden="true">
+                <path
+                  d="M5 19Q92 -2 349 9Q193 10 126 21"
+                  stroke="currentColor"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </em>
+          </h1>
+          <p>{description}</p>
+          <div class="actions">
+            <a class="btn ink explore" href="#components">
+              {ru ? 'Попробовать' : 'Try components'} <Icon name="arrow" size={19} />
+            </a>
+            <Copy lang={lang} />
+          </div>
+        </div>
+        <Ticket client:load lang={lang} />
+      </section>
+      <section id="components" class="wrap components">
+        <h2>
+          {ru ? 'Компоненты в деле' : 'Meet the components'}
+          <span>.</span>
+        </h2>
+        <Studio client:visible={{ rootMargin: '320px' }} lang={lang}>
+          {snippets.map((snippet, i) => (
+            <div data-snippet={i}>
+              <div class="codehead">
+                <Icon name="code" size={17} />
+                {names[i]}.tsx
+                <Copy lang={lang} component={names[i]} snippet={snippet} />
+              </div>
+              <Fragment set:html={highlight(snippet)} />
+            </div>
+          ))}
+        </Studio>
+      </section>
+      <section class="wrap strip">
+        <div>
+          <h2>{ru ? 'Соберите сценарий с Flow.' : 'Put it all together with Flow.'}</h2>
+          <p>
+            {ru
+              ? 'Попробуйте итоги путешествий, музыкальный онбординг и другие истории.'
+              : 'See how the pieces fit in a travel recap, a music app, and more.'}
+          </p>
+        </div>
+        <a class="btn ink" href="/playground/">
+          {ru ? 'Открыть Playground' : 'Open playground'} <Icon name="arrow" />
+        </a>
+      </section>
+    </main>
+    <footer class="wrap flex items-center">
+      <a class="brand" href="#home">
+        PlaySteps
+      </a>
+      <span>React 18.3+ · MIT</span>
+      <a href={docs}>{docsLabel}</a>
+      <a href="/playground/">Playground</a>
+      <a href={registry} target="_blank" rel="noreferrer">
+        npm <Icon name="arrow" size={17} />
+      </a>
+    </footer>
+  </body>
+</html>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menubtn')
+  const menu = document.getElementById('navigation')
+  if (toggle && menu) {
+    const expand = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open))
+      menu.dataset.expanded = String(open)
+    }
+    toggle.addEventListener('click', (event) => {
+      const open = toggle.ariaExpanded !== 'true'
+      expand(open)
+      if (open && event.detail === 0) menu.querySelector('a')?.focus()
+    })
+    menu.addEventListener('focusout', (event) => {
+      if (
+        event.relatedTarget instanceof Node &&
+        !menu.contains(event.relatedTarget) &&
+        event.relatedTarget !== toggle
+      )
+        expand(false)
+    })
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !toggle.contains(event.target)) expand(false)
+    })
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.ariaExpanded === 'true') {
+        expand(false)
+        toggle.focus()
+      }
+    })
+  }
+</script>

@@ -1,0 +1,64 @@
+---
+import { Icon } from '@playsteps/examples/controls'
+interface Props {
+  lang: 'en' | 'ru'
+  component?: string
+  snippet?: string
+}
+const { lang, component, snippet } = Astro.props
+const ru = lang === 'ru'
+const command = 'npm install playsteps'
+const label = component
+  ? ru
+    ? 'Скопировать JSX'
+    : 'Copy JSX'
+  : ru
+    ? 'Скопировать команду установки $ npm install playsteps'
+    : 'Copy install command $ npm install playsteps'
+const text = snippet
+  ? `import { ${component} } from 'playsteps'
+
+export function Example() {
+  return (
+${snippet
+  .split('\n')
+  .map((line) => '    ' + line)
+  .join('\n')}
+  )
+}`
+  : command
+---
+
+<button class={component ? 'clip' : 'command'} type="button" aria-label={label} data-copy={text}>
+  {!component && (
+    <span class="dollar" aria-hidden="true">
+      $
+    </span>
+  )}
+  <span class="idle">{component ? (ru ? 'Копировать' : 'Copy') : command}</span>
+  <span class="success">{ru ? 'Скопировано' : 'Copied!'}</span>
+  <Icon name="copy" size={16} />
+</button>
+<script>
+  const copied = document.documentElement.lang === 'ru' ? 'Скопировано' : 'Copied!'
+  document.addEventListener('click', async (event) => {
+    const button =
+      event.target instanceof Element && event.target.closest<HTMLButtonElement>('[data-copy]')
+    if (!button || button.dataset.done) return
+    const text = button.dataset.copy
+    const label = button.ariaLabel
+    if (!text) return
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      window.prompt(label ?? '', text)
+      return
+    }
+    button.ariaLabel = copied
+    button.dataset.done = 'true'
+    setTimeout(() => {
+      delete button.dataset.done
+      button.ariaLabel = label
+    }, 1800)
+  })
+</script>
