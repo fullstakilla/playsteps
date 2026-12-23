@@ -108,3 +108,50 @@ export type StepProps = Omit<Box, 'children' | 'id'> & {
   durationMs?: number
   children: View<FlowApi>
 }
+
+export type StoriesApi = {
+  currentId: string
+  index: number
+  count: number
+  isLast: boolean
+  canPrevious: boolean
+  canAdvance: boolean
+  timed: boolean
+  paused: boolean
+  next(): void
+  previous(): void
+  close(): void
+  pause(): () => void
+}
+export type StoriesReason = 'trigger' | 'close' | 'escape' | 'swipe' | 'backdrop' | 'finish'
+export type StoriesLabels = Record<
+  'previous' | 'next' | 'finish' | 'close' | 'pause' | 'resume' | 'progress',
+  string
+>
+type OpenChange = (open: boolean, reason: StoriesReason) => void
+export type StoriesRootProps = {
+  children: ReactNode
+  onSlideChange?: (id: string) => void
+  onFinish?: () => void
+} & (
+  | { open: boolean; defaultOpen?: never; onOpenChange: OpenChange }
+  | { open?: never; defaultOpen?: boolean; onOpenChange?: OpenChange }
+)
+export type StoriesContentProps = Omit<
+  ComponentPropsWithRef<'dialog'>,
+  'open' | 'children' | 'onClose' | 'onCancel'
+> &
+  ({ 'aria-label': string } | { 'aria-labelledby': string }) & {
+    children: StepChildren
+    header?: ReactNode
+    footer?: ReactNode
+    labels?: Partial<StoriesLabels>
+    gestures?: boolean
+    unstyled?: boolean
+  }
+export type StoriesSlideProps = Omit<Box, 'id' | 'children' | 'hidden' | 'inert'> & {
+  id: string
+  durationMs?: number
+  canAdvance?: boolean
+  children: ReactNode
+}

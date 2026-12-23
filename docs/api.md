@@ -2,7 +2,56 @@
 
 [Quick start](../README.md) · [Русский](../packages/react/README.md) · [Type definitions](../packages/react/src/types.ts)
 
-Import only what you use from `playsteps`. Each root owns its state. Use `defaultState` for an initial snapshot, or supply both `state` and `onStateChange` for controlled use. Apply controlled updates on the next render and keep the mode stable for the lifetime of the root.
+Import only what you use from `playsteps`. Stories controls its dialog through `open`. For Flow and the four standalone interactions use `defaultState` for an initial snapshot, or supply both `state` and `onStateChange` for controlled use. Apply controlled updates on the next render and keep the mode stable for the lifetime of the root.
+
+## Stories
+
+Start with the [two-slide example](../README.md#start-with-an-onboarding-story) or run `pnpm web` and visit `/stories/` for the [interactive examples](../packages/examples/src/stories/index.tsx). All parts are exported through `Stories` from `playsteps`. Import `useStories` from the same package.
+
+| Part           | Contract                                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Root           | One session per opening. Use `defaultOpen` or the controlled pair `open` and `onOpenChange`.                        |
+| Trigger        | Optional button that opens the dialog.                                                                              |
+| Content        | One native modal dialog with a required `aria-label` or `aria-labelledby`. Renders fullscreen up to 600 CSS pixels. |
+| Slide          | A direct child of Content. Give each a unique, stable `id`. Keep the list fixed for the session.                    |
+| Progress       | One segment per slide. The active segment has `aria-current="step"`.                                                |
+| Previous, Next | The first previous button is disabled. Next on the last slide requests completion.                                  |
+| Pause          | Appears on timed slides. The manual pause persists across slides until resumed.                                     |
+| Close          | Requests dismissal without completion.                                                                              |
+
+### Events and timing
+
+- `onOpenChange(open, reason)` reports requests from the player. Reasons are `trigger`, `close`, `escape`, `backdrop`, `swipe` and `finish`. External prop changes are silent. Apply controlled changes in the next render. A rejected automatic finish waits for explicit navigation.
+- `onSlideChange(id)` runs on entry and every committed transition. Visited slides stay mounted, hidden and inert. Pause application media based on `currentId`. Each return starts a fresh countdown. Closing unmounts the session.
+- `onFinish()` runs once after a successful finish request closes the dialog. Keep Root mounted to receive it. A timer on the final slide may also finish the story. Handle consent or other explicit decisions separately.
+- Positive `durationMs` enables autoplay per slide. `canAdvance={false}` blocks next, finish and countdown while preserving back and close. A hold, hidden tab, nested gesture or expanded DrillDown independently pauses the clock.
+- Tap the outer 30% on either side, swipe horizontally, use arrow keys or the controls. Swipe down on the header to dismiss. Reserve custom widgets with `data-gesture-ignore`. Set `gestures={false}` on Content to turn off player gestures. Keyboard controls and backdrop dismissal remain available.
+
+### Styling and composition
+
+Use `className`, `style`, `ref`, and the CSS variables `--ps-accent`, `--ps-background` and `--ps-radius` on Content. The default stylesheet accepts a `nonce` from Content. Set `unstyled` to skip that sheet. Style the native `::backdrop` and select parts with `[data-ps-part]`. Values are `content`, `header`, `footer`, `slide`, `progress`, `segment`, `fill`, `previous`, `next`, `pause`, `close`. Segments expose `data-state` (`past`, `current`, `future`) and `--ps-progress` from 0 to 1. Slides expose `active` or `inactive`.
+
+Set Content's `labels` to translate any of `previous`, `next`, `finish`, `pause`, `resume`, `close` and `progress`. Replace `header` or `footer` with JSX, or pass `null` to hide the region. Preserve keyboard access, a close control and a way to pause timed slides. A button can wrap one ref-forwarding control through `asChild`. Call `preventDefault()` to cancel its action.
+
+```tsx
+import { Stories, useStories } from 'playsteps'
+
+export function Actions() {
+  const { isLast } = useStories()
+  return (
+    <>
+      <Stories.Previous>Back</Stories.Previous>
+      <Stories.Next asChild>
+        <button type="button" className="primary">
+          {isLast ? 'Finish' : 'Continue'}
+        </button>
+      </Stories.Next>
+    </>
+  )
+}
+```
+
+Pass `footer={<Actions />}` to Content. Inside Content, including the header and footer, `useStories()` exposes `currentId`, zero-based `index`, `count`, `isLast`, `canPrevious`, `canAdvance`, `timed`, `paused`, and the commands `next()`, `previous()`, `close()`, `pause()`. Call the function returned by `pause()` to release just that hold. Use Flow for branching.
 
 ## ScratchReveal
 

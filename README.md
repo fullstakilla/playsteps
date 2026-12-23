@@ -4,12 +4,13 @@
 
 [Interactive demo](apps/playground/prototype/README.md) · Four stories and four standalone components. Run `pnpm gallery` after installing dependencies to build the offline HTML file.
 
-Build interactive onboarding, quizzes and year-in-review stories in React. PlaySteps handles interaction state, gestures and navigation. You supply the content, markup and styles.
+Build onboarding stories in React. `Stories` opens a responsive modal with segmented progress, keyboard navigation, swipes and optional autoplay. Use your own JSX on every slide. Mix in individual interactions or use the lower-level `Flow` for branching.
 
-Use a single component anywhere, or combine several in a `Flow`. No global provider or stylesheet is required.
+Try the [three Stories examples](packages/examples/src/stories/index.tsx) locally with `pnpm web` at `/stories/`. The examples on this branch use PlaySteps 0.2.0.
 
 | Component                                  | What it does                                                          |
 | ------------------------------------------ | --------------------------------------------------------------------- |
+| [Stories](docs/api.md#stories)             | Present an onboarding sequence or a timed recap in a modal.           |
 | [ScratchReveal](docs/api.md#scratchreveal) | Reveal content by scratching a cover or pressing a button.            |
 | [Guess](docs/api.md#guess)                 | Compare a guess with an answer using your own input and scoring rule. |
 | [CardDeck](docs/api.md#carddeck)           | Swipe, select and flip cards in a layout you control.                 |
@@ -23,6 +24,32 @@ npm install playsteps
 ```
 
 Use React and React DOM 18.3.x or 19.x. PlaySteps ships ES modules and TypeScript declarations. Import components, hooks and types from `playsteps`.
+
+## Start with an onboarding story
+
+```tsx
+import { Stories } from 'playsteps'
+
+export function Onboarding() {
+  return (
+    <Stories.Root>
+      <Stories.Trigger>Take a tour</Stories.Trigger>
+      <Stories.Content aria-label="Project tour">
+        <Stories.Slide id="welcome">
+          <h2>All your projects in one place</h2>
+          <p>Open a project to see its tasks.</p>
+        </Stories.Slide>
+        <Stories.Slide id="invite">
+          <h2>Invite your team</h2>
+          <p>Choose Share to copy a project link.</p>
+        </Stories.Slide>
+      </Stories.Content>
+    </Stories.Root>
+  )
+}
+```
+
+Navigation is manual by default. Set `durationMs` on a slide to advance automatically. Use `canAdvance={false}` until a required action is complete. [Customize the player](docs/api.md#stories) with your own controls or CSS. No global provider or stylesheet import is required.
 
 ## Start with one interaction
 

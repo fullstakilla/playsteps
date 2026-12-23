@@ -8,6 +8,14 @@ function createClock(duration: number | undefined) {
   let holds = 0
   let finish: (() => void) | undefined
   const listeners = new Set<() => void>()
+  // Progress does not belong to the React snapshot. Only the segment paints each frame.
+  const observers = new Set<(fraction: number) => void>()
+  let progress = 0
+  function paint(remaining: number) {
+    if (!duration || !observers.size) return
+    progress = Math.min(1, Math.max(0, 1 - remaining / duration))
+    for (const fn of observers) fn(progress)
+  }
   const notify = () => {
     for (const fn of listeners) fn()
   }
@@ -15,10 +23,13 @@ function createClock(duration: number | undefined) {
     cancelAnimationFrame(frame)
     if (since !== undefined && left !== undefined) left -= performance.now() - since
     since = undefined
+    if (left !== undefined) paint(left)
   }
   function tick() {
     if (since === undefined || left === undefined) return
-    if (performance.now() - since >= left) {
+    const remaining = left - (performance.now() - since)
+    paint(remaining)
+    if (remaining <= 0) {
       since = undefined
       left = undefined
       finish?.()
@@ -46,6 +57,13 @@ function createClock(duration: number | undefined) {
   }
   return {
     pause,
+    observe(fn: (fraction: number) => void) {
+      observers.add(fn)
+      fn(progress)
+      return () => {
+        observers.delete(fn)
+      }
+    },
     subscribe(fn: () => void) {
       listeners.add(fn)
       return () => {
@@ -84,5 +102,5 @@ export function useClock(visit: string, duration: number | undefined, next: () =
   const clock = useMemo(() => ({ visit, ...createClock(duration) }), [visit, duration])
   const paused = useSyncExternalStore(clock.subscribe, clock.snapshot, () => false)
   useCommit(() => clock.mount(() => latest.current()), [clock])
-  return { paused, pause: clock.pause }
+  return { paused, pause: clock.pause, observe: clock.observe }
 }

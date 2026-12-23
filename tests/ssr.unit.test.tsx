@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
 import { test, expect } from 'vitest'
-import { CardDeck, Flow, Guess, ScratchReveal, DrillDown } from 'playsteps'
+import { Stories, CardDeck, Flow, Guess, ScratchReveal, DrillDown } from 'playsteps'
 test('server HTML contains the active step, no pre-rendered future steps, and accessible disclosure controls', () => {
   const html = renderToString(
     <Flow.Root>
@@ -62,4 +62,23 @@ test('Flow counts mapped steps between a static intro and result', () => {
     </Flow.Root>,
   )
   expect(html).toContain('Total steps: 4')
+})
+
+test('stories render the trigger while closed and defer opening the dialog to the client', () => {
+  const story = (open: boolean) =>
+    renderToString(
+      <Stories.Root defaultOpen={open}>
+        <Stories.Trigger>Launch</Stories.Trigger>
+        <Stories.Content aria-label="Preview">
+          <Stories.Slide id="first">Initial content</Stories.Slide>
+          <Stories.Slide id="later">Future content</Stories.Slide>
+        </Stories.Content>
+      </Stories.Root>,
+    )
+  expect(story(false)).not.toContain('<dialog')
+  expect(story(false)).toContain('Launch')
+  const html = story(true)
+  expect(html).toContain('Initial content')
+  expect(html).not.toContain('Future content')
+  expect(html).not.toMatch(/<dialog[^>]* open/)
 })

@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./stories": "./src/stories/index.tsx",
+    "./stories.css": "./src/stories/examples.css",
     "./ticket": "./src/ticket.tsx",
     "./controls": "./src/gallery/art.tsx",
     "./studio": "./src/studio.tsx",

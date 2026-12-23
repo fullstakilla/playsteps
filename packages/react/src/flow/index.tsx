@@ -1,17 +1,8 @@
-import {
-  Children,
-  createContext,
-  forwardRef,
-  isValidElement,
-  useCallback,
-  useReducer,
-  useRef,
-} from 'react'
-import { InteractionContext } from '../internal/interaction'
+import { Children, createContext, forwardRef, isValidElement, useReducer, useRef } from 'react'
+import { Frame, useSequence } from '../internal/sequence'
 import { useClock } from './clock'
 import { useRequired } from '../internal/parts'
 import { useModel, renderView, useCommit } from '../internal/model'
-import { inert } from '../internal/inert'
 import { transition } from './route'
 import type { FlowApi, FlowProps, FlowState, StepProps } from '../types'
 
@@ -32,38 +23,16 @@ const Step = /* @__PURE__ */ forwardRef<HTMLDivElement, StepProps>(function Step
   ref,
 ) {
   const { api: flow, activeStep } = useFlowContext()
-  const active = id === flow.currentId
-  const visited = useRef(false)
-  const element = useRef<HTMLDivElement>(null)
-  const attach = useCallback(
-    (node: HTMLDivElement | null) => {
-      element.current = node
-      if (typeof ref === 'function') return ref(node)
-      if (ref) ref.current = node
-    },
-    [ref],
-  )
-  useCommit(() => {
-    if (active) {
-      visited.current = true
-      activeStep.current = element.current
-    }
-  }, [active, activeStep])
-  if (!active && !visited.current) return null
   return (
-    <InteractionContext.Provider value={{ active, pause: flow.pause }}>
-      <div
-        tabIndex={-1}
-        {...rest}
-        ref={attach}
-        data-step={id}
-        data-state={active ? 'active' : 'inactive'}
-        hidden={!active || rest.hidden}
-        {...inert(!active)}
-      >
-        {renderView(children, flow)}
-      </div>
-    </InteractionContext.Provider>
+    <Frame
+      {...rest}
+      ref={ref}
+      id={id}
+      activeStep={activeStep}
+      currentId={flow.currentId}
+      pause={flow.pause}
+      render={() => renderView(children, flow)}
+    />
   )
 })
 
@@ -74,12 +43,7 @@ function Root(props: FlowProps) {
     return child
   })
   const ids = steps.map((s) => s.props.id)
-  const first = ids[0]
-  if (!first || ids.some((id) => !id.trim()) || new Set(ids).size !== ids.length)
-    throw new Error('Flow needs unique nonempty step ids')
-  const original = useRef(ids)
-  if (original.current.length !== ids.length || ids.some((id, j) => original.current[j] !== id))
-    throw new Error('Use a new Flow key when changing steps')
+  const first = useSequence(ids)
   const { value, change } = useModel<FlowState>(props, {
     currentId: first,
     history: [],
@@ -121,7 +85,8 @@ function Root(props: FlowProps) {
     count: ids.length,
     canPrevious: !value.finished && value.history.length > 0,
     isLast: index === ids.length - 1,
-    ...clock,
+    paused: clock.paused,
+    pause: clock.pause,
     next,
     previous: () => change((s) => transition(ids, s, { type: 'previous' })),
     goTo: (id) => change((s) => transition(ids, s, { type: 'goTo', id })),

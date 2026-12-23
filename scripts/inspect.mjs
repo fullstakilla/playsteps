@@ -4,9 +4,19 @@ import { gzipSync } from 'node:zlib'
 import { readFileSync } from 'node:fs'
 import * as playsteps from 'playsteps'
 
-const names = ['Guess', 'Flow', 'useFlow', 'CardDeck', 'DrillDown', 'ScratchReveal']
+const names = [
+  'Stories',
+  'useStories',
+  'Guess',
+  'Flow',
+  'useFlow',
+  'CardDeck',
+  'DrillDown',
+  'ScratchReveal',
+]
 assert.deepEqual(Object.keys(playsteps).sort(), [...names].sort())
 for (const path of [
+  'stories',
   'flow',
   'guess',
   'card-deck',
@@ -38,6 +48,8 @@ const leaked = [
   'CardDeck',
   'DrillDown',
   'Flow.Root',
+  'showModal',
+  'data-ps-part',
   'getBoundingClientRect',
   'useComposedRefs',
   'createContext(',
